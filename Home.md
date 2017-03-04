@@ -3,6 +3,3 @@ ComPyl is a Python library for lexing and parsing with advanced features, allowi
 ## Installation
 
 Coming soon
-
-## A quick example
-
