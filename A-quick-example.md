@@ -2,7 +2,7 @@ Let's get started with a simple example to give the user an idea of the syntax, 
 
 ## Lexer
 
-First we need to write down the rules to convert a string (code) into tokens (keywords). The rules are given as a list of tuple; the first element is the regular expression to be matched; the second is the token returned when a match is found; the third element is optional and allows to give some special instructions to the lexer, usch as matching a rule non-greedily.
+First we need to write down the rules to convert a string (code) into tokens (keywords). The rules are given as a list of tuples; the first element is the regular expression to be matched; the second is the token returned when a match is found; the third element is optional and allows to give some special instructions to the lexer, such as matching a rule non-greedily.
 
 
 ```
@@ -21,6 +21,10 @@ rules = [
     (r"=", "ASSIGN"),
     (r"==", "EQ"),
     (r" ", None),
-    (r"/--_*--/", COMMENT, "non_greedy")
+    (r"/--_*--/", None, "non_greedy")
 ]
+
+lexer = Lexer(rules=rules)
+lexer.set_line_rule("\n")
+lexer.build()
 ```
