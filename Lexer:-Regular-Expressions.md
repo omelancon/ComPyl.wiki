@@ -88,6 +88,6 @@ Each regular expression has a minimal and a maximal length, which can be unbound
 
 Before building the Deterministic Finite Automaton, the lexer will calculate the minimal length and raise an exception if the minimal length of a rule's pattern is 0. That means as regexp cannot be composed only of the `?` and `*` operators, otherwise it could match the empty string which is explicitly forbidden.
 
-### Example
+# Example
 
-One never has enough examples, so here is a set of rules using most of the 
+One never has enough examples, so here is a set of rules using most of the above features to implement a lexer for a relatively simple language.
