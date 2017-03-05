@@ -25,6 +25,7 @@ rules2 = [
 In general, we recommend using only capital letters and underscores for instructions, as a convention. In particular, avoid using spaces, tabs or linebreaks as they will probably be forbidden later on.
 
 ### Instruction as None
+When the instruction is `None`, the lexer will ignore the matched string. This means it will accept it as part of the language, but will simply continue tokenizing the string without returning a token.
 
 ### Instruction as function
 When the instruction is a function, its return value is taken as token type, thus it can be either a `string` or `None` which then behave as described above. Although, it allows to execute some code to act on the `Lexer` before returning the token type.
