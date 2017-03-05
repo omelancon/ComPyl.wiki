@@ -2,4 +2,4 @@ ComPyl is a Python library for lexing and parsing with advanced features, allowi
 
 ## Installation
 
-Coming soon
+For now, ComPyl is still in  development and must be clones and added manually to the Python packages.
