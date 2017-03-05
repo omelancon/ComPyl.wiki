@@ -89,7 +89,6 @@ This will print the following
 <Token PRINT line 9>
 <Token ID line 9>
 <Token SEMICOLON line 9>
-None
 ```
 
 ### Saving the lexer for later
