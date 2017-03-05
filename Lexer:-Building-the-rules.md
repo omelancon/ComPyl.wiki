@@ -106,5 +106,9 @@ In the above example, only one token "MY_TOKEN" will be returned, but `my_instru
 
 The conclusion is that "trigger_on_contain" should be used carefully, but is safe when using short patterns not using repetition operators.
 
+## Rules priority
+
+TODO
+
 # Global rule
 TODO
