@@ -10,6 +10,7 @@ First we need to write down the rules to convert a string (code) into tokens (ke
 ```
 rules = [
     (r"for", "FOR"),
+    (r"break", "BREAK"),
     (r"if", "IF"),
     (r"else", "ELSE"),
     (r"print", "PRINT"),
@@ -47,18 +48,22 @@ Once the lexer is built with `build`, we want to feed it a string. Whoever alrea
 
 ```
 buffer = """
-for i = 1 to 20:
-    x = i
-    if x == i:
-        /-- We add a comment here --/
-        print x + 2
+x = 0
+
+for:
+    if x == 10:
+        break
+    else:
+        /-- We can comment a bit here --/
+        print x
+    
     """
 
 lexer.read(buffer)
 
-tk = True
+tk = lexer.lex()
 
 while tk:
-    tk = loaded.lex()
-    print(tk)
+    print tk
+    tk = lexer.lex()
 ```
