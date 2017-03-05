@@ -84,3 +84,5 @@ def set_line_rule(self, line_rule):
             (line_rule, line_incrementer, "trigger_on_contain")
         ])
 ```
+
+The function behaves the same way as the usual instruction function, but its return value is ignored and so it should not return.
