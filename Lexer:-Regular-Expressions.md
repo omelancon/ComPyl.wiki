@@ -94,7 +94,7 @@ Before building the Deterministic Finite Automaton, the lexer will calculate the
 
 # Example
 
-One never has enough examples, so here is a set of rules using most of the above features to implement a lexer for a relatively simple language.
+One never has enough examples, so here is a set of rules using most of the above features to implement a lexer for a relatively simple language. This should of course not be used for a language as it uses some pretty bad choices patterns for the sake of the example.
 
 ```
 rules = [
