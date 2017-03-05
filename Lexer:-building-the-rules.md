@@ -7,4 +7,4 @@ The second element in a rule-as-tuple is what we call the instruction. It tells 
 
 ### Instruction as string
 
-When the lexer finds a match and the instruction is a `string`, it simply return a `Token` with attribute `type` set to the instruction.
+When the lexer finds a match and the instruction is a `string`, it simply return a `Token` of `type`  set to instruction.
