@@ -81,3 +81,13 @@ If the escaped character is not specified in the above list, then the regular ex
 ## Non greedy matching
 
 A Deterministic Finite Automaton, what is used by ComPyl for lexing, cannot implement the look-ahead and look-behind features offered by `re`. Although, in the absence of being able to match sub-patterns non-greedily,  ComPyl's lexer can match a whole pattern non-greedily using the optional "non_greedy" tag. This is discussed more in details in the [rules section](https://github.com/omelancon/ComPyl/wiki/Lexer:-Building-the-rules#non_greedy).
+
+## A word on regexp length
+
+Each regular expression has a minimal and a maximal length, which can be unbounded. By example `abc?` length can range from 2 to 3 while `x+` can take any length above 1.
+
+Before building the Deterministic Finite Automaton, the lexer will calculate the minimal length and raise an exception if the minimal length of a rule's pattern is 0. That means as regexp cannot be composed only of the `?` and `*` operators, otherwise it could match the empty string which is explicitly forbidden.
+
+### Example
+
+One never has enough examples, so here is a set of rules using most of the 
