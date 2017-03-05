@@ -183,7 +183,7 @@ rules = [
 ]
 
 terminal_actions = [
-    # We the "always" tag for clarity, it is not necessary as this is the default
+    # We use the "always" tag for clarity, it is not necessary as this is the default
     (reset_lexer_params, "always")
 ]
 
