@@ -3,7 +3,7 @@ Building the lexer revolves mostly around writing down its rules. Once this is d
 The rules are passed to the lexer as a list of tuples `(pattern, instruction, [tag])`. In this section we will examine the `instruction` and `tag` arguments, the `pattern` are regular expression which are discussed in another section, but have a relatively straightforward syntax.
 
 ## Instruction
-The second element in a rule-as-tuple is what we call the instruction. It tells the lexer what to do when the lexer finds a match. It can be of three types, `string`, `function` or `None`.
+The second element in a rule-as-tuple is what we call the instruction. It tells the lexer what to do when the lexer finds a match. It can be of three types, `string`, `None` or `function`.
 
 ### Instruction as string
 
@@ -23,3 +23,14 @@ rules2 = [
 ```
 
 In general, we recommend using only capital letters and underscores for instructions, as a convention. In particular, avoid using spaces, tabs or linebreaks as they will probably be forbidden later on.
+
+### Instruction as None
+
+### Instruction as function
+When the instruction is a function, its return value is taken as `Token` type, thus it can be either a `string` or `None` which then behave as described above. Although, it allows to execute some code to act on the `Lexer` before returning the token type.
+
+Optionally, a second value can be returned. This value is directly stored in the `Token` as attribute `params`.
+
+The function should not be used to compute the token type to be returned, to return two different values, use two different rules, this is way more efficient.
+
+The function takes two arg
