@@ -64,4 +64,4 @@ ComPyl recognizes the Python special sequences that correspond to sets of charac
 
 ### Ascii values
 
-`\0##` matches the ascii character x## in hexadecimal, by example `\061` will match "a", `\07C` will match "|", etc.
+`\x##` matches the ascii character x## in hexadecimal, by example `\061` will match "a", `\07C` will match "|", etc.
