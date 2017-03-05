@@ -1,1 +1,1 @@
-Building the lexer revolves mostly around writing down its rules. Once this is done, the lexer can be built and used to tokenize a string. The rules are passed to the lexer as a list of tuples `(pattern, rule, tag)`
+Building the lexer revolves mostly around writing down its rules. Once this is done, the lexer can be built and used to tokenize a string. The rules are passed to the lexer as a list of tuples `(pattern, rule, [tag])`
