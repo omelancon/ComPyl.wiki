@@ -36,9 +36,9 @@ That's it! We created our lexer, it is ready to tokenize strings. But before act
 
 ### Some features
 
-If everything in the above example seemed crystal clear to you, go ahead to the next section!
+If everything in the above example seemed crystal clear to you, go ahead to using the lexer already!
 
-First, you might have noticed that the two last rules do not have a string as token, but are given `None` instead. This is the way the lexer is informed that while you want to accept these pattern, they should be ignored and not return anything. Here we use them for skipping spaces and comments.
+First, you might have noticed that the two last rules do not have a string as token, but are given `None` instead. This is the way the lexer is informed that while you want to accept these pattern, they should be ignored and not return anything. Here we use them for skipping spaces and comments. In addition to a `str` or `None`, the second argument can be a `function`, see later sections for more details.
 
 Second, speaking of comments, the last instruction has been given the `non_greedy` tag as third argument. This tells the lexer that this rule should return at the first possible match. Otherwise the `_*` would consume even the `--/` that we want to use as the end of our comments.
 
