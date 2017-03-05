@@ -2,6 +2,8 @@ As discussed in [another section](https://github.com/omelancon/ComPyl/wiki/Lexer
 
 The pattern is a string describing a regular expression. As a rule of thumb, the syntax is very similar to that of the [Python's re library](https://docs.python.org/3/library/re.html).
 
+Only ascii values are supported.
+
 # Regular expressions
 
 ## Using raw string
@@ -13,23 +15,23 @@ That ambiguity is solved when forming string using the [`r` prefix](https://docs
 
 Python's `re` library allows the formation of patterns that go beyond regular expressions. Since ComPyl use a Deterministic Finite Automata for fast lexing, it cannot implement all the `re` operations. Although, for those which can be implemented, the syntax is the same.
 
-`*` match 0 or more repetitions of the preceding token, matching as many as possible.
+`*` matches 0 or more repetitions of the preceding token, matching as many as possible.
 
-`+` match 1 or more repetitions of the preceding token, matching as many as possible.
+`+` matches 1 or more repetitions of the preceding token, matching as many as possible.
 
-`?` match 0 or 1 of the preceding token
+`?` matches 0 or 1 of the preceding token
 
-`{m,n}` match from m to n repetitions of the preceding token, matching as many as possible without exceeding n
+`{m,n}` matches from m to n repetitions of the preceding token, matching as many as possible without exceeding n
 
-`{m}` match exactly m repetitions of the preceding token
+`{m}` matches exactly m repetitions of the preceding token
 
 `|` or operator, the regexp `A|B` will match if it sees either A or B, which can be regular expression themselves.
 
-`[]` match any character from a set. See below for sets.
+`[]` matches any character from a set. See below for sets.
 
 `[^]` the inverse operator `^` is only a special character if placed right after a `[`, it matches anything except the given set.
 
-`()` match the regular expression inside the parenthesis. By example `ab|c` matches "ab" or "ac" while `(ac)|b` matches "ac" or "b".
+`()` matches the regular expression inside the parenthesis. By example `ab|c` matches "ab" or "ac" while `(ac)|b` matches "ac" or "b".
 
 `\` either escape a special character, allowing to match characters such as `*`, `?` or `(`, or signal a special sequence, discussed below.
 
@@ -45,3 +47,17 @@ Whenever the `\` is encountered, it looks at the next character and does one of 
 If the next character is one of the standard escapes supported by Python string literals, it is parsed accordingly. The standard escapes are `\a`, `\b`, `\f`, `\n`, `\r`, `\t`, `\v`, and `\\`.
 
 ### Special sequence
+
+ComPyl recognizes the Python special sequences that correspond to sets of characters. These recognized special sequences are the following
+
+`\s` matches any whitespace character, equivalent to `[ \t\n\r\f\v]`
+
+`\S` matches anything but a whitespace character, equivalent to `[^ \t\n\r\f\v]`
+
+`\w` matches any alphanumerical or the underscore, equivalent to `[a-zA-Z0-9_]`
+
+`\W` matches anything but an alphanumerical or the underscore, equivalent to `[^a-zA-Z0-9_]`
+
+`\d` matches any decimal number, equivalent to `[0-9]`
+
+`\D` matches anything but a decimal, equivalent to `[^0-9]`
