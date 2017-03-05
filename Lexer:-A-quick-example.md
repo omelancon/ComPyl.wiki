@@ -108,4 +108,4 @@ from ComPyl import Lexer
 loaded_lexer = Lexer.load("my_lexer.p")
 ```
 
-ComPyl uses the `Dill` library to store the `Lexer` object in a file and r load it.
+ComPyl uses the `Dill` library to store the `Lexer` object in a file and load it.
