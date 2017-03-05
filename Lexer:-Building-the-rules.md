@@ -183,7 +183,8 @@ rules = [
 ]
 
 terminal_actions = [
-    (reset_lexer_params, "always") # We the "always" tag for clarity, it is not necessary as this is the default
+    # We the "always" tag for clarity, it is not necessary as this is the default
+    (reset_lexer_params, "always")
 ]
 
 lexer = Lexer(
