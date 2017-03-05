@@ -7,4 +7,17 @@ The second element in a rule-as-tuple is what we call the instruction. It tells 
 
 ### Instruction as string
 
-When the lexer finds a match and the instruction is a `string`, it simply return a `Token` of `type`  set to instruction.
+When the lexer finds a match and the instruction is a `string`, it simply return a `Token` of `type`  set to instruction. The string entirely define how the `Token` is recognized by the later, thus the two following rules are equivalent:
+
+```
+# rules1 and rules2 behave identically
+
+rules1 = [
+    ("foo", "ID"),
+    ("bar", "ID")
+]
+
+rules2 = [
+    ("(foo)|(bar)": "ID")
+]
+```
