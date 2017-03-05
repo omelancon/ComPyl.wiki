@@ -170,6 +170,7 @@ rules = [
     (r"[a-z]+", WORD),
     (r"/--_*--/", "COMMENT"),
     (r" ", None)
+]
 
 terminal_actions = [
     reset_lexer_params
