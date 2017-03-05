@@ -91,3 +91,19 @@ None
 ```
 
 ### Saving
+
+Building a lexer can be costly time wise and space wise, thus we want to be be able to save the lexer once we built it so we can load it later. For that it suffices to use the `save` method of `Lexer`.
+
+```
+lexer.save("my_lexer.p")
+```
+
+Loading the lexer is done as easily.
+
+```
+from ComPyl import Lexer
+
+loaded_lexer = Lexer.load("my_lexer.p")
+```
+
+ComPyl uses the Dill library to store the `Lexer` object in a file and r load it.
