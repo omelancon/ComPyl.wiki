@@ -33,4 +33,6 @@ Optionally, a second value can be returned. This value is directly stored in the
 
 The function should not be used to compute the token type to be returned, to return two different values, use two different rules, this is way more efficient.
 
-The function takes two arg
+The function must take two arguments, a `LexerController` object and the matched string. The `LexerController` is a intermediate that gives a certain access to the lexer. See below for more details
+
+### LexerController
