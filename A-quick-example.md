@@ -18,7 +18,7 @@ rules = [
     (r"0|([1-9][0-9]*)", "INT"),
     (r"\(", "L_PAR"),
     (r"\)", "R_PAR"),
-    (r":", "SEMICOLON"),
+    (r":", "COLON"),
     (r"\+", "PLUS"),
     (r"-", "MINUS"),
     (r"=", "ASSIGN"),
@@ -74,16 +74,20 @@ This will print the following
 <Token ASSIGN line 2>
 <Token INT line 2>
 <Token FOR line 4>
-<Token SEMICOLON line 4>
+<Token COLON line 4>
 <Token IF line 5>
 <Token ID line 5>
 <Token EQ line 5>
 <Token INT line 5>
-<Token SEMICOLON line 5>
+<Token COLON line 5>
 <Token BREAK line 6>
+<Token SEMICOLON line 6>
 <Token ELSE line 7>
-<Token SEMICOLON line 7>
+<Token COLON line 7>
 <Token PRINT line 9>
 <Token ID line 9>
+<Token SEMICOLON line 9>
 None
 ```
+
+Note that this language would not make it to the the parser
