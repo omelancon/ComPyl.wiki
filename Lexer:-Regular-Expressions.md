@@ -104,5 +104,11 @@ rules = [
     ("[a-zA-Z_]\w*" "ID"), # This regexp corresponds to what python's allowed variable names
     ("0|([1-9][0-9]*)", "NUM"),
     ("\s", None), # Ignores any white space character
+    ("\x2b", "PLUS"), # Alternate way to escape the + operator
+    ("=", "ASSIGN"), 
+    ("={2}", "EQ),
+    (":", "COLON"),
+    ("\(--_*--\)", None, "non_greedy"), # A multi-line comment. We use "non_greedy" so that _* does not consume the "-))"
+    ("#.*", None) # Pattern for pythonic comments, will match until the end of the line
 
 ```
