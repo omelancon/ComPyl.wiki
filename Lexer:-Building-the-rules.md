@@ -47,11 +47,11 @@ The first argument of an instruction as function is a LexerController object. It
 
 **init_pos**: the starting position of the matched string
 
-**pos**: the current position of the lexer in the string
+**pos**: the current position of the lexer in the string, this will always be one ahead of the last character consumed and can be out of range.
 
 **buffer**: the whole buffer that is being tokenized
 
-To get the matched pattern you can thus do `t.buffer[t.init_pos:t.pos + 1]` where `t` is the `LexerController` object.
+To get the matched pattern you can thus do `t.buffer[t.init_pos:t.pos]` where `t` is the `LexerController` object and similarly you can get the length of a matched string with `t.pos - t.init_pos`
 
 It also provided methods to do basic changes to the `Lexer` without having access to the inner logic.
 
