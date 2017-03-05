@@ -57,7 +57,7 @@ The controller also provides methods to do basic changes to the `Lexer` without 
 
 **increment_line([i])**: increments the line number of the lexer by `i` or by 1 if no argument is given
 
-**increment_pos([i])**: increments the position of the lexer by `i` or by 1 if no argument is given. Be aware that this will change the behavior of the lexer as it skips characters
+**increment_pos([i])**: increments the position of the lexer by `i` or by 1 if no argument is given. Be aware that this will change the behavior of the lexer as it skips characters. It has little conceivable uses, so if you are using this method extensively you are either doing something wrong, or doing something pretty funky.
 
 In both cases `i` must be an `int` and can be a negative value.
 
