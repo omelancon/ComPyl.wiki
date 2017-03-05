@@ -2,7 +2,7 @@ Building the lexer revolves mostly around writing down its rules. Once this is d
 
 # Pattern rules
 
-The rules are passed to the lexer as a list of tuples `(pattern, instruction, [tag])`. In this section we will examine the `instruction` and `tag` arguments, the `pattern` are regular expression which are discussed in another section, but have a relatively straightforward syntax.
+The rules are passed to the lexer as a list of tuples `(pattern, instruction, [tag])`. In this section we will examine the `instruction` and `tag` arguments, the `pattern` are regular expression which are discussed in [another section](https://github.com/omelancon/ComPyl/wiki/Lexer:-Regular-Expressions), but have a relatively straightforward syntax.
 
 ## Instruction
 The second element in a rule-as-tuple is what we call the instruction. It tells the lexer what to do when the lexer finds a match. It can be of three types, `string`, `None` or `function`.
