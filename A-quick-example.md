@@ -35,4 +35,4 @@ First, you might have noticed that the two last rules do not have a string as to
 
 Second, speaking of comments, the last instruction has been given the `non_greedy` tag as third argument. This tells the lexer that this rule should return at the first possible match. Otherwise the `_*` would consume even the `--/` that we want to use as the end of our comments.
 
-Finally, you 
+Finally, ComPyl has a special way of implementing the rule for linebreaks. While it would be ok to simply add the pattern `"\n"` in the rules, we have the problem that our multi-line comment rule would consume some linebreaks and we couldn't trigger a line incrementer. Of course, there are ways around this, but ComPyl can do all the job for you if you use `set_line_rule` to give it the pattern you want to be considered as the linebreak.
