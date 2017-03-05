@@ -80,4 +80,4 @@ If the escaped character is not specified in the above list, then the regular ex
 
 # Non greedy matching
 
-A Deterministic Finite Automaton, what is used by ComPyl for lexing, cannot implement the look-ahead and look-behind features offered by `re`. Although, in the absence of being able to match sub-patterns non-greedily,  ComPyl's lexer can match a whole pattern non-greedily. This 
+A Deterministic Finite Automaton, what is used by ComPyl for lexing, cannot implement the look-ahead and look-behind features offered by `re`. Although, in the absence of being able to match sub-patterns non-greedily,  ComPyl's lexer can match a whole pattern non-greedily. This is discussed more in details in the [rules section](https://github.com/omelancon/ComPyl/wiki/Lexer:-Building-the-rules#non_greedy).
