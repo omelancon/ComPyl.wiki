@@ -162,10 +162,14 @@ def vowel_counter(t, v):
 def reset_lexer_params(t):
     t.params['vowels'] = 0
 
+def WORD(t, v):
+    return "WORD", {'vowels': t.params['vowels']}
+
 rules = [
-    ("[aeiouy], vowel_counter, "trigger_on_contain)
+    ("[aeiouy], vowel_counter, "trigger_on_contain")
     ("[a-z]+", "WORD"),
-    (" ", NONE)
+    ("\--_*--\", None),
+    (" ", None)
 
 terminal_actions = [
     reset_lexer_params
