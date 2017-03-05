@@ -52,4 +52,4 @@ It also provided methods to do basic changes to the `Lexer` without having acces
 
 In both cases `i` must be an `int` and can be a negative value.
 
-Finally, the `LexerController` has a `params` attribute of type `dict`. It can be directly mutated to update the global parameters of the lexer.  A word on the fact that `params` is entirely accessible and actually points to the Lexer: we allow this instead of providing functions for reading/updating the params because it doesn't play a role in the inner logic of the lexer, thus it is ok to directly mutate it.
+Finally, the `LexerController` has a **params** attribute of type `dict`. It can be directly mutated to update the global parameters of the lexer.  A word on the fact that `params` is entirely accessible and actually points to the Lexer: we allow this instead of providing functions for reading/updating the params because it doesn't play a role in the inner logic of the lexer, thus it is ok to directly mutate it.
