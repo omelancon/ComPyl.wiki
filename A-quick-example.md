@@ -7,7 +7,8 @@ Let's get started with a simple example to give the user an idea of the syntax, 
 First we need to write down the rules to convert a string (code) into tokens (keywords). The rules are given as a list of tuples; the first element is the regular expression to be matched; the second is the token returned when a match is found; the third element is optional and allows to give some special instructions to the lexer, such as matching a rule non-greedily.
 
 
-```rules = [
+```
+rules = [
     (r"for", "FOR"),
     (r"break", "BREAK"),
     (r"if", "IF"),
@@ -45,7 +46,8 @@ Finally, ComPyl has a special way of implementing the rule for linebreaks. While
 
 Once the lexer is built with `build`, we want to feed it a string. Whoever already used a lexing tool should be familiar with the way this is done.
 
-```buffer = """
+```
+buffer = """
 x = 0
 
 for:
@@ -67,7 +69,8 @@ while tk:
 
 This will print the following
 
-```<Token ID line 2>
+```
+<Token ID line 2>
 <Token ASSIGN line 2>
 <Token INT line 2>
 <Token FOR line 4>
