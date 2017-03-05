@@ -167,7 +167,7 @@ def WORD(t, v):
 
 rules = [
     ("[aeiouy], vowel_counter, "trigger_on_contain")
-    ("[a-z]+", "WORD"),
+    ("[a-z]+", WORD),
     ("\--_*--\", None),
     (" ", None)
 
