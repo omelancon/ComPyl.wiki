@@ -166,7 +166,7 @@ def WORD(t, v):
     return "WORD", {'vowels': t.params['vowels']}
 
 rules = [
-    (r"[aeiouy], vowel_counter, "trigger_on_contain")
+    (r"[aeiouy]", vowel_counter, "trigger_on_contain"),
     (r"[a-z]+", WORD),
     (r"\--_*--\", "COMMENT"),
     (r" ", None)
@@ -177,7 +177,7 @@ terminal_actions = [
 
 lexer = Lexer(
     rules=rules,
-    line_rule="\n"
+    line_rule="\n",
     terminal_actions=terminal_actions,
     params={'vowels': 0}
 )
