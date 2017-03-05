@@ -15,7 +15,7 @@ That ambiguity is solved when forming string using the [`r` prefix](https://docs
 
 Python's `re` library allows the formation of patterns that go beyond regular expressions. Since ComPyl use a Deterministic Finite Automata for fast lexing, it cannot implement all the `re` operations. Although, for those which can be implemented, the syntax is the same.
 
-`.` matched any character except the linebreak `\n`
+`.` matches any character except the linebreak `\n`
 
 `_` matches any character, including the linebreak
 
