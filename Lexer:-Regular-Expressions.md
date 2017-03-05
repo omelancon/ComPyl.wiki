@@ -102,7 +102,7 @@ rules = [
     (r"while", "WHILE"),
     (r"if", "IF"),
     (r"[a-zA-Z_]\w*" "ID"), # This regexp corresponds to what python's allowed variable names
-    (r"0|([1-9][0-9]*)", "NUM"),
+    (r"0|(-?[1-9][0-9]*)", "NUM"), # Here we decided the minus sign to be part of integers
     (r"\x2b", "PLUS"), # Alternate way to escape the + operator
     (r"=|(<-)", "ASSIGN"), # If we want to allow = of <- to assign to variables
     (r"={2}", "EQ),
