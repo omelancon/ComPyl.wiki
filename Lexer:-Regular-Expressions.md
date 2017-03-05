@@ -64,4 +64,4 @@ ComPyl recognizes the Python special sequences that correspond to sets of charac
 
 ### Ascii values
 
-`\x##` matches the ascii character `##` in hexadecimal, by example `\x61` will match "a", `\x7C` will match "|", etc. Whenever `\x` is encountered, the two next characters are expected to be from 0 to f (uppercase allowed), anything else is an error.
+`\x##` matches the ascii character `##` in hexadecimal, by example `\x61` will match "a" and `\x7C` will match "|". Whenever `\x` is encountered, the two next characters are expected to be from 0 to f (uppercase allowed), anything else is an error.
