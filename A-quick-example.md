@@ -44,7 +44,7 @@ Finally, ComPyl has a special way of implementing the rule for linebreaks. While
 
 ### Using the lexer
 
-Once the lexer is built with `build`, we want to feed it a string. Whoever already used a lexing tool should be familiar with the way this is done.
+Once the lexer is built with `build`, we want to feed it a string. Whoever already used a lexing tool should be familiar with the way this is done. We use `read` to feed a string to the lexer and then `lex` to return tokens until `None` is returned.
 
 ```
 buffer = """
