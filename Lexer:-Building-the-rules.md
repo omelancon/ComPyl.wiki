@@ -137,10 +137,14 @@ lexer = Lexer(rules=rules, line_rule="\n")
 Otherwise, if you want to precisely control the priority of the line rule you can use `add_rules` to add the line rule between two lists of rules.
 
 ```
+# Our rules are split in two lists
 rules1 = [ some rules ]
 rules2 = [ some more rules ]
 
+# Initialize an empty lexer
 lexer = Lexer()
+
+# Add the line rule between rules1 and rules2
 lexer.add_rules(rules1)
 lexer.set_line_rule("\n")
 lexer.add_rules(rules2)
