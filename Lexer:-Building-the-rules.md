@@ -53,7 +53,7 @@ The first argument of an instruction as function is a LexerController object. It
 
 To get the matched pattern you can thus do `t.buffer[t.init_pos:t.pos]` where `t` is the `LexerController` object and similarly you can get the length of a matched string with `t.pos - t.init_pos`
 
-The controller also provided methods to do basic changes to the `Lexer` without having access to the inner logic.
+The controller also provides methods to do basic changes to the `Lexer` without having access to the inner logic.
 
 **increment_line([i])**: increments the line number of the lexer by `i` or by 1 if no argument is given
 
