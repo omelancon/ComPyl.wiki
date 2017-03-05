@@ -112,7 +112,7 @@ Whenever two non-tagged rules conflict, the rule given first has priority. By gi
 
 This is true for non-tagged rules, but tagged rules cannot follow priority the same way because "trigger_on_contain" cannot conflict, as multiple different instructions can be called on a same position.
 
-In the case of a "non_greedy" tagged rule, it will always have priority over a non-tagged rule. Although, relative to other tagged rules, it is triggered in the order the rules were given.
+In the case of a "non_greedy" tagged rule, it will always have priority over a non-tagged rule. Although, relative to other tagged rules, it is triggered in the order the rules were given. In particular, since the "non_greedy" tag makes the lexer return, it can overshadow a "trigger_on_contain" tagged rule.
 
 To avoid confusion, you should always write "trigger_on_contain" rules first, followed by the "non_greedy" rules and finally by the non-tagged rules. Here is an example of how you would usually want to order your rules:
 
