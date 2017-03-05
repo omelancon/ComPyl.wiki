@@ -102,13 +102,30 @@ rule = [
 buffer = "aabbb
 ```
 
-In the above example, only one token "MY_TOKEN" will be returned, but `my_instruction` will be triggered three times, when encountering "aab", "aabb" and "aabbb". Although, it can only trigger once by character and so it will not trigger twice on the first "b" even tough it encountered "aab" and "ab".
+In the above example, only one token "MY_TOKEN" will be returned, but `my_instruction` will be triggered three times, when encountering "aab", "aabb" and "aabbb". Although, it can only trigger once by character and so it will not trigger twice on the first "b" even tough it encountered "aab" and "ab". That being said, two different instructions can be triggered on the same character with "trigger_on_contain".
 
 The conclusion is that "trigger_on_contain" should be used carefully, but is safe when using short patterns not using repetition operators.
 
 ## Rules priority
 
-TODO
+Whenever two non-tagged rules conflict, the rule given first has priority. By given first, we mean it was earlier on the list of rules. If for some reason two rules were given on separate calls of `Lexer.add_rules`, then the first given rule has priority.
+
+This is true for non-tagged rules, but tagged rules cannot follow priority the same way because "trigger_on_contain" cannot conflict, as multiple different instructions can be called on a same position.
+
+In the case of a "non_greedy" tagged rule, it will always have priority over a non-tagged rule. Although, relative to other tagged rules, it is triggered in the order the rules were given.
+
+To avoid confusion, you should always write "trigger_on_contain" rules first, followed by the "non_greedy" rules and finally by the non-tagged rules. Here is an example of how you would usually want to order your rules:
+
+```
+rules = [
+    ("\n", line_counter, "trigger_on_contain"),
+    ("\t", tab_counter, "trigger_on_counter"),
+    ("#_*\n, None, "non_greedy"),
+    ("foo", "FOO"),
+    ("bar", "BAR")
+```
+
+
 
 # Global rule
 TODO
