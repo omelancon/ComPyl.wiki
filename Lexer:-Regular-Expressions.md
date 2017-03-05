@@ -32,6 +32,16 @@ Python's `re` library allows the formation of patterns that go beyond regular ex
 `()` match the regular expression inside the parenthesis. By example `ab|c` matches "ab" or "ac" while `(ac)|b` matches "ac" or "b".
 
 `\` either escape a special character, allowing to match characters such as `*`, `?` or `(`, or signal a special sequence, discussed below.
+
+
 ## Sets
 
 ## Escape sequences
+
+Whenever the `\` is encountered, it looks at the next character and does one of the following.
+
+If the next character is one of the standard escapes supported by Python string literals, it is parsed accordingly. The standard escapes are
+
+`\a      \b      \f      \n
+\r      \t      \v      \x
+\\`
