@@ -2,6 +2,8 @@ Let's get started with a simple example to give the user an idea of the syntax, 
 
 ## Lexer
 
+### Creating the lexer
+
 First we need to write down the rules to convert a string (code) into tokens (keywords). The rules are given as a list of tuples; the first element is the regular expression to be matched; the second is the token returned when a match is found; the third element is optional and allows to give some special instructions to the lexer, such as matching a rule non-greedily.
 
 
@@ -36,3 +38,5 @@ First, you might have noticed that the two last rules do not have a string as to
 Second, speaking of comments, the last instruction has been given the `non_greedy` tag as third argument. This tells the lexer that this rule should return at the first possible match. Otherwise the `_*` would consume even the `--/` that we want to use as the end of our comments.
 
 Finally, ComPyl has a special way of implementing the rule for linebreaks. While it would be ok to simply add the pattern `"\n"` in the rules, we have the problem that our multi-line comment rule would consume some linebreaks and we couldn't trigger a line incrementer. Of course, there are ways around this, but ComPyl can do all the job for you if you use `set_line_rule` to give it the pattern you want to be considered as the linebreak. It will then increment the line number even if encountered inside other patterns.
+
+### Using the lexer
