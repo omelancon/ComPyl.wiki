@@ -33,6 +33,8 @@ lexer.build()
 
 That's it! We created our lexer, it is ready to tokenize strings. But before actually lexing, let's explain some features that were used here.
 
+### Some features
+
 First, you might have noticed that the two last rules do not have a string as token, but are given `None` instead. This is the way the lexer is informed that while you want to accept these pattern, they should be ignored and not return anything. Here we use them for skipping spaces and comments.
 
 Second, speaking of comments, the last instruction has been given the `non_greedy` tag as third argument. This tells the lexer that this rule should return at the first possible match. Otherwise the `_*` would consume even the `--/` that we want to use as the end of our comments.
