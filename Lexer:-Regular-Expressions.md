@@ -113,9 +113,10 @@ rules = [
     (r"#.*", None), # Pattern for pythonic comments, will match until the end of the line
 ]
 
+# Note that even tough the rules already ignore all white spaces, adding the line_rule will correctly increment lineno
 lexer = Lexer(rules=rules, line_rule="\n+")
+
 lexer.build()
 lexer.save()
-# Note that even tough the rules already ignore all white spaces, adding the line_rule will correctly increment lineno
 
 ```
