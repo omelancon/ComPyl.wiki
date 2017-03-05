@@ -123,9 +123,28 @@ rules = [
     ("#_*\n, None, "non_greedy"),
     ("foo", "FOO"),
     ("bar", "BAR")
+]
 ```
 
+That last example allows us to inspect the last corner case regarding rule priority. Notice that if you initialize the lexer with these rules and then set a line rule, the line rule will have been given after the comment "non_greedy" and so any "\n" at the end of a comment line will be omitted by the line rule, recall that `set_line_rule` uses a "trigger_on_contain" tagged rule.
 
+We can overcome this in two ways. First if we initialize the lexer by both giving rules and the line rule, it is automatically assumed that the line rule has priority.
+
+```
+lexer = Lexer(rules=rules, line_rule="\n")
+```
+
+Otherwise, if you want to precisely control the priority of the line rule you can use `add_rules` to add the line rule between two lists of rules.
+
+```
+rules1 = [ some rules ]
+rules2 = [ some more rules ]
+
+lexer = Lexer()
+lexer.add_rules(rules1)
+lexer.set_line_rule("\n")
+lexer.add_rules(rules2)
+```
 
 # Global rule
 TODO
