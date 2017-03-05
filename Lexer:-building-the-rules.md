@@ -22,4 +22,4 @@ rules2 = [
 ]
 ```
 
-In general, we recommend using only capital letters and underscores for instructions. In particular, avoid using spaces as they will probably be forbidden later on.
+In general, we recommend using only capital letters and underscores for instructions, as a convention. In particular, avoid using spaces as they will probably be forbidden later on.
