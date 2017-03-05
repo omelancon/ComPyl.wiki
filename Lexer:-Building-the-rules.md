@@ -168,7 +168,7 @@ def WORD(t, v):
 rules = [
     (r"[aeiouy]", vowel_counter, "trigger_on_contain"),
     (r"[a-z]+", WORD),
-    (r"\--_*--\", "COMMENT"),
+    (r"/--_*--/", "COMMENT"),
     (r" ", None)
 
 terminal_actions = [
