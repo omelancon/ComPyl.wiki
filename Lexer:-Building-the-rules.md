@@ -86,3 +86,19 @@ def set_line_rule(self, line_rule):
 ```
 
 The function behaves the same way as the usual instruction function, but its return value is ignored and so it should not return.
+
+***Caveats***
+While the "trigger_on_contain" may seem quite powerful, the lexer is using a Deterministic Finite Automata to tokenize the string and so the behaviour has some limits.
+
+Namely, the sub-patterns will trigger the instruction even if they intersect.
+
+```
+rule = [
+    ("a+b+", "MY_TOKEN"),
+    ("a+b+" , my_instruction, "trigger_on_contain")
+]
+
+buffer = "aabbb
+```
+
+In the above example, only one token "MY_TOKEN" will be returned, but `my_instruction` will be triggered three times, when encountering "aab", "aabb" and "aabbb". Although, it can only trigger once by character and so it will not trigger twice on the first be because it encountered "aab" and "ab".
