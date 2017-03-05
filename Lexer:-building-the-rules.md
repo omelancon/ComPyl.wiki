@@ -21,3 +21,5 @@ rules2 = [
     ("(foo)|(bar)": "ID")
 ]
 ```
+
+In general, we recommend using only capital letters and underscores for instructions. In particular, avoid using spaces as they will probably be forbidden later on.
