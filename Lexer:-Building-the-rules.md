@@ -71,3 +71,16 @@ rule = [
 ```
 
 Without the "non_greedy" tag a string such as `"(-- some comment --) code` would be entirely consumed an return a syntax error. With the "non_greedy" tag, the lexer immediately returns on the ")".
+
+### "trigger_on_contain"
+This tag completely changes the behaviour of the rule. Instead of returning a token, the rule will instead trigger a function that acts on the `Lexer` when a pattern is encountered within another. The obvious use of such a tag would be to allow counting line break inside a multi-line pattern such as the multi-line comment showed above. This is in fact what the `set_line_rule` method of the lexer does:
+
+```
+def set_line_rule(self, line_rule):
+        def line_incrementer(t, v): t.increment_line()
+
+        self.add_rules([
+            (line_rule, None),
+            (line_rule, line_incrementer, "trigger_on_contain")
+        ])
+```
