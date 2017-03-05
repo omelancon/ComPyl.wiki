@@ -36,6 +36,23 @@ The function should not be used to compute the token type to be returned, to ret
 The function must take two arguments, a `LexerController` object and the matched string. The `LexerController` is a intermediate that gives a certain access to the lexer. See below for more details.
 
 ### LexerController
-A class to generate intermediate objects to be passed to tokens as functions, it provides the methods to do basic changes to the Lexer without having access to the DFA and rules. It allows to increment lineno with increment_line() and pos with increment_pos() as well has having access to the buffer and params dict.
+The first argument of an instruction as function is a LexerController object. It provides read-only access to the following values of the `Lexer`:
+
+**lineno**: the line number of the starting character of the matched string.
+
+**pos**: the starting position of the matched string
+
+**buffer**: the whole buffer that is being tokenized
+
+It also provided methods to do basic changes to the `Lexer` without having access to the inner logic.
+
+**increment_line([i])**: increments the line number of the lexer by `i` or by 1 if no argument is given
+
+**increment_pos([i])**: increments the position of the lexer by `i` or by 1 if no argument is given. Be aware that this will change the behavior of the lexer as it skips characters
+
+In both cases `i` must be an `int` and can have be a negative value.
+
+
+It allows to increment lineno with increment_line() and pos with increment_pos() as well has having access to the buffer and params dict.
 
 A word on the fact that params is entirely accessible and actually points to the Lexer: we allow this instead of providing functions for reading/updating the params because it doesn't play a role in the inner logic of the lexer, thus it is ok to directly mutate it.
