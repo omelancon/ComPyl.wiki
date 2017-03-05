@@ -13,4 +13,16 @@ That ambiguity is solved when forming string using the [`r` prefix](https://docs
 
 Python's `re` library allows the formation of patterns that go beyond regular expressions. Since ComPyl use a Deterministic Finite Automata for fast lexing, it cannot implement all the `re` operations. Although, for those which can be implemented, the syntax is the same.
 
-*****
+`*` match 0 or more repetitions of the preceding token, matching as many as possible.
+
+`+` match 1 or more repetitions of the preceding token, matching as many as possible.
+
+`?` match 0 or 1 of the preceding token
+
+`{m,n}` match from m to n repetitions of the preceding token, matching as many as possible without exceeding n
+
+`{m}` match exactly m repetitions of the preceding token
+
+`\` either escape a special character, allowing to match characters such as `*` or `?`, or signal a special sequence, discussed below.
+
+`|` or operator, the regexp `A|B` will match if it sees either A or B.
