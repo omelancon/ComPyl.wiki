@@ -44,7 +44,7 @@ Sets can either be normal sets `[]` or inverse sets `[^]`. Inside a set, special
 
 `\` the backslash behaves the same way as outside sets, except that it is not needed to escape operators such as `*` or `(` which have no meaning in sets. It can although be used to escape a `]`, a `-` or indicate an escape sequence. If used to indicate a special sequence (see below), the set is extended with the corresponding set.
 
-`-` A dash indicates an interval, it must be placed in between two characters (that can be escaped or not), anything else is an error. By example, to match any lowecase you can use `[a-z]`. In general `X-Y` will match any character which ascii value ranges from the ascii of X to the ascii of Y. Multiple range can be used in a same set.
+`-` A dash, or range, indicates an interval, it must be placed in between two characters (that can be escaped or not), anything else is an error. By example, to match any lowecase you can use `[a-z]`. In general `X-Y` will match any character which ascii value ranges from the ascii of X to the ascii of Y. Multiple ranges can be used in a same set.
 
 ## Escape sequences
 
