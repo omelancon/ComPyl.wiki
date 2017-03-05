@@ -62,6 +62,6 @@ ComPyl recognizes the Python special sequences that correspond to sets of charac
 
 `\D` matches anything but a decimal, equivalent to `[^0-9]`
 
-### Hexadecimal
+### Ascii values
 
-`\0##` matches the ascii character 0## in hexadecimal, by example `\061` will match "a", `\07C` will match "|", etc. If the first character is not a 0, the sequence is not considered as an hexadecimal since we expect an ascii value which cannot go above 0FF.
+`\0##` matches the ascii character x## in hexadecimal, by example `\061` will match "a", `\07C` will match "|", etc.
