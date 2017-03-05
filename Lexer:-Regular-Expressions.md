@@ -108,7 +108,7 @@ rules = [
     ("=|(<-)", "ASSIGN"), # If we want to allow = of <- to assign to variables
     ("={2}", "EQ),
     (":", "COLON"),
-    ("\(--_*--\)", None, "non_greedy"), # A multi-line comment. We use "non_greedy" so that _* does not consume the "-))"
+    ("\(--_*--\)", None, "non_greedy"), # A multi-line comment, we use "non_greedy" so that _* does not consume the "-))"
     ("#.*", None), # Pattern for pythonic comments, will match until the end of the line
 ]
 
