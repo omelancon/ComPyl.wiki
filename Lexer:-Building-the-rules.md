@@ -41,11 +41,17 @@ The function must take two arguments, a `LexerController` object and the matched
 ### LexerController
 The first argument of an instruction as function is a LexerController object. It provides read-only access to the following values of the `Lexer`:
 
-**lineno**: the line number of the starting character of the matched string.
+**init_lineno**: the line number of the starting character of the matched string.
+ 
+**lineno**: the current line number of the lexer.
 
-**pos**: the starting position of the matched string
+**init_pos**: the starting position of the matched string
+
+**pos**: the current position of the lexer in the string
 
 **buffer**: the whole buffer that is being tokenized
+
+To get the matched pattern you can thus do `t.buffer[t.init_pos:t.pos + 1]` where `t` is the `LexerController` object.
 
 It also provided methods to do basic changes to the `Lexer` without having access to the inner logic.
 
