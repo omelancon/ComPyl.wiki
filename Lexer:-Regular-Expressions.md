@@ -15,6 +15,10 @@ That ambiguity is solved when forming string using the [`r` prefix](https://docs
 
 Python's `re` library allows the formation of patterns that go beyond regular expressions. Since ComPyl use a Deterministic Finite Automata for fast lexing, it cannot implement all the `re` operations. Although, for those which can be implemented, the syntax is the same.
 
+`.` matched any character except the linebreak `\n`
+
+`_` matches any character, including the linebreak
+
 `*` matches 0 or more repetitions of the preceding token, matching as many as possible.
 
 `+` matches 1 or more repetitions of the preceding token, matching as many as possible.
@@ -91,3 +95,14 @@ Before building the Deterministic Finite Automaton, the lexer will calculate the
 # Example
 
 One never has enough examples, so here is a set of rules using most of the above features to implement a lexer for a relatively simple language.
+
+```
+rules = [
+    ("for", "FOR"),
+    ("while", "WHILE"),
+    ("if", "IF"),
+    ("[a-zA-Z_]\w*" "ID"), # This regexp corresponds to what python's allowed variable names
+    ("0|([1-9][0-9]*)", "NUM"),
+    ("\s", None), # Ignores any white space character
+
+```
