@@ -89,5 +89,3 @@ This will print the following
 <Token SEMICOLON line 9>
 None
 ```
-
-Note that this language would not make it to the the parser
