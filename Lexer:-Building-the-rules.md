@@ -100,6 +100,6 @@ rule = [
 buffer = "aabbb
 ```
 
-In the above example, only one token "MY_TOKEN" will be returned, but `my_instruction` will be triggered three times, when encountering "aab", "aabb" and "aabbb". Although, it can only trigger once by character and so it will not trigger twice on the first "b" because it encountered "aab" and "ab".
+In the above example, only one token "MY_TOKEN" will be returned, but `my_instruction` will be triggered three times, when encountering "aab", "aabb" and "aabbb". Although, it can only trigger once by character and so it will not trigger twice on the first "b" even tough it encountered "aab" and "ab".
 
 The conclusion is that "trigger_on_contain" should be used carefully, but should be safe when using short patterns not using repetition operators.
