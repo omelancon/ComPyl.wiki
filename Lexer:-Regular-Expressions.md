@@ -40,4 +40,8 @@ Python's `re` library allows the formation of patterns that go beyond regular ex
 
 Whenever the `\` is encountered, it looks at the next character and does one of the following.
 
-If the next character is one of the standard escapes supported by Python string literals, it is parsed accordingly. The standard escapes are `\a`, `\b`, `\f`, `\n`, `\r`, `\t`, `\v`, `\x`, `\\`
+### Standard escapes
+
+If the next character is one of the standard escapes supported by Python string literals, it is parsed accordingly. The standard escapes are `\a`, `\b`, `\f`, `\n`, `\r`, `\t`, `\v`, and `\\`.
+
+### Special sequence
