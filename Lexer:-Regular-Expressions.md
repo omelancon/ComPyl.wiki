@@ -77,3 +77,7 @@ ComPyl recognizes the Python special sequences that correspond to sets of charac
 ### And else
 
 If the escaped character is not specified in the above list, then the regular expression will simply match the character normally. By example `\$` will simply match `$`
+
+# Non greedy matching
+
+A Deterministic Finite Automaton, what is used by ComPyl for lexing, cannot implement the look-ahead and look-behind features offered by `re`. Although, in the absence of being able to match sub-patterns non-greedily,  ComPyl's lexer can match a whole pattern non-greedily. This 
