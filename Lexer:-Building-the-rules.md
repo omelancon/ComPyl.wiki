@@ -159,7 +159,11 @@ lexer.add_rules(rules2)
 # Terminal action
 A terminal action is a different kind of rule as it is not linked to a pattern to match. Instead a terminal action is a function called each time a token is returned, to act on the state of the lexer. It can either be set using `Lexer.add_terminal_actions` or at initialization with the `terminal_actions` keyword argument. In both case a list of functions is expected, these are executed in order.
 
-A terminal action is a function that takes a `LexerController` as argument and has no return value. Its main use is to reset the state of the lexer after every match, in particular if you want to keep a count of certain patterns inside matched strings. Here is an example of a terminal action used to count vowels inside words.
+A terminal action is a function that takes a `LexerController` as argument and has no return value. Its main use is to reset the state of the lexer after every match, in particular if you want to keep a count of certain patterns inside matched strings.
+
+By default, the terminal action will be triggered each time a match is found, excluding "trigger_on_contain". If the desired behaviour is to trigger only on ignored pattern or on the opposite to avoid triggering after ignored patterns, you can optionally pass the terminal action as a tuple `(function, string)` where the second element can be either `"only_tokens"`, `only_ignored"` or `"always"`.
+
+Here is an example of a terminal action used to count vowels inside words.
 
 ```
 def vowel_counter(t, v):
@@ -179,7 +183,7 @@ rules = [
 ]
 
 terminal_actions = [
-    reset_lexer_params
+    (reset_lexer_params, "always") # We the "always" tag for clarity, it is not necessary as this is the default
 ]
 
 lexer = Lexer(
