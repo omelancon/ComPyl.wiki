@@ -4,4 +4,6 @@ The pattern is a string describing a regular expression. As a rule of thumb, the
 
 # Regular expressions
 
+
+## Using raw string
 First of all, it should be said that the patterns should always be written down as a raw string `r'[some string]'`. The reason for that is that doing otherwise leads to ambiguous escape patterns. By example, if given `"\s"` or `"\\s"`, Python will form the string `"\\s"` in both case. That is because "\s" is not a special escape sequence in Python's strings. But it is for the lexer, which will not know if you meant that we must match a slash followed by an s or match the escape sequence "\s" that means any whitespace. That ambiguity is solved when forming string using the `r` raw string syntax, the lexer will then handle all escape sequences, including Python usual escaped characters.
