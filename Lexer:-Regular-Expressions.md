@@ -114,6 +114,8 @@ rules = [
 ]
 
 lexer = Lexer(rules=rules, line_rule="\n+")
+lexer.build()
+lexer.save()
 # Note that even tough the rules already ignore all white spaces, adding the line_rule will correctly increment lineno
 
 ```
