@@ -87,8 +87,7 @@ def set_line_rule(self, line_rule):
 
 The function behaves the same way as the usual instruction function, but its return value is ignored and so it should not return.
 
-***Caveats***
-While the "trigger_on_contain" may seem quite powerful, the lexer is using a Deterministic Finite Automata to tokenize the string and so the behaviour has some limits.
+***Caveats***: while the "trigger_on_contain" may seem quite powerful, the lexer is using a Deterministic Finite Automata to tokenize the string and so the behaviour has some limits.
 
 Namely, the sub-patterns will trigger the instruction even if they intersect.
 
