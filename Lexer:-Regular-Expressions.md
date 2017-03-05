@@ -23,8 +23,6 @@ Python's `re` library allows the formation of patterns that go beyond regular ex
 
 `{m}` match exactly m repetitions of the preceding token
 
-`\` either escape a special character, allowing to match characters such as `*` or `?`, or signal a special sequence, discussed below.
-
 `|` or operator, the regexp `A|B` will match if it sees either A or B, which can be regular expression themselves.
 
 `[]` match any character from a set. See below for sets.
@@ -33,6 +31,7 @@ Python's `re` library allows the formation of patterns that go beyond regular ex
 
 `()` match the regular expression inside the parenthesis. By example `ab|c` matches "ab" or "ac" while `(ac)|b` matches "ac" or "b".
 
+`\` either escape a special character, allowing to match characters such as `*`, `?` or `(`, or signal a special sequence, discussed below.
 ## Sets
 
 ## Escape sequences
