@@ -90,7 +90,7 @@ This will print the following
 None
 ```
 
-### Saving
+### Saving the lexer for later
 
 Building a lexer can be costly time wise and space wise, thus we want to be be able to save the lexer once we built it so we can load it later. For that it suffices to use the `save` method of `Lexer`.
 
