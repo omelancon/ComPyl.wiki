@@ -52,10 +52,10 @@ x = 0
 
 for:
     if x == 10:
-        break
+        break;
     else:
         /-- We can comment a bit here --/
-        print x
+        print x;
 """
 
 lexer.read(buffer)
