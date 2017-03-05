@@ -38,6 +38,14 @@ Python's `re` library allows the formation of patterns that go beyond regular ex
 
 ## Sets
 
+Sets can either be normal sets `[]` or inverse sets `[^]`. Inside a set, special characters lose their meaning, thus `+`, `?`, `(` and other listed above do not need to be escaped. The only special characters inside a set are the following
+
+`^` as stated before, the caret only has a special meaning when it directly follow  the opening `[`. An inverse set matches any character that is not contained in the set. By example `[^abc]` matches any character but "a", "b" or "c".
+
+`\` the backslash behaves the same way as outside sets, except that it is not needed to escape operators such as `*` or `(` which have no meaning in sets. It can although be used to escape a `]`, a `-` or indicate an escape sequence. If used to indicate a special sequence (see below), the set is extended with the corresponding set.
+
+`-` A dash indicates an interval, it must be placed in between two characters (that can be escaped or not), anything else is an error. By example, to match any lowecase you can use `[a-z]`. In general `X-Y` will match any character which ascii value ranges from the ascii of X to the ascii of Y. Multiple range can be used in a same set.
+
 ## Escape sequences
 
 Whenever the `\` is encountered, it looks at the next character and does one of the following.
