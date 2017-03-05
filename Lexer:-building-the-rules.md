@@ -29,7 +29,7 @@ In general, we recommend using only capital letters and underscores for instruct
 ### Instruction as function
 When the instruction is a function, its return value is taken as `Token` type, thus it can be either a `string` or `None` which then behave as described above. Although, it allows to execute some code to act on the `Lexer` before returning the token type.
 
-Optionally, a second value can be returned. This value is directly stored in the `Token` as attribute `params`.
+Optionally, a second value can be returned. This value is directly stored in the `Token` as attribute `params`. This feature is intended to allow giving sub-types to the `Token` or counting anything else than the line number. Do not store the matched string or the line number in `params` as they are respectively accessible as `value` and `lineno`.
 
 The function should not be used to compute the token type to be returned, to return two different values, use two different rules, this is way more efficient.
 
