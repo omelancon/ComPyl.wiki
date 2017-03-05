@@ -63,7 +63,7 @@ lexer.read(buffer)
 tk = lexer.lex()
 
 while tk:
-    print tk
+    print(tk)
     tk = lexer.lex()
 ```
 
