@@ -166,10 +166,10 @@ def WORD(t, v):
     return "WORD", {'vowels': t.params['vowels']}
 
 rules = [
-    ("[aeiouy], vowel_counter, "trigger_on_contain")
-    ("[a-z]+", WORD),
-    ("\--_*--\", None),
-    (" ", None)
+    (r"[aeiouy], vowel_counter, "trigger_on_contain")
+    (r"[a-z]+", WORD),
+    (r"\--_*--\", "COMMENT"),
+    (r" ", None)
 
 terminal_actions = [
     reset_lexer_params
@@ -177,7 +177,9 @@ terminal_actions = [
 
 lexer = Lexer(
     rules=rules,
+    line_rule="\n"
     terminal_actions=terminal_actions,
     params={'vowels': 0}
 )
 ```
+This lexer will match any word composed of lower case letters and the returned token will have information about the number of vowels in the word. The terminal action not only reset the number of vowels seen after words, but also after comments. This is especially useful when a large number of rules are given and writing a function instruction to reset `Lexer.params` for each would be long and not very elegant.
