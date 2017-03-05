@@ -4,4 +4,4 @@ The pattern is a string describing a regular expression. As a rule of thumb, the
 
 # Regular expressions
 
-First of all it should be said that the pattern should always be written down as a raw string `r'[some string]'`. The reason for that is that doing otherwise leads to ambiguous escape patterns. By example, 
+First of all it should be said that the pattern should always be written down as a raw string `r'[some string]'`. The reason for that is that doing otherwise leads to ambiguous escape patterns. By example, if given `"\s"` or `"\\s"`, Python will form the string `"\\s"` in both case, that is because "\s" is not a special escape sequence in Python's string. But it is for the lexer. 
