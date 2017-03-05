@@ -23,7 +23,7 @@ rules = [
     (r"-", "MINUS"),
     (r"=", "ASSIGN"),
     (r"==", "EQ"),
-    (r" ", None),
+    (r"[ \t]", None),
     (r"/--_*--/", None, "non_greedy")
 ]
 
