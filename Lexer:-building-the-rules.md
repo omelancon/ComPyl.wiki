@@ -33,6 +33,9 @@ Optionally, a second value can be returned. This value is directly stored in the
 
 The function should not be used to compute the token type to be returned, to return two different values, use two different rules, this is way more efficient.
 
-The function must take two arguments, a `LexerController` object and the matched string. The `LexerController` is a intermediate that gives a certain access to the lexer. See below for more details
+The function must take two arguments, a `LexerController` object and the matched string. The `LexerController` is a intermediate that gives a certain access to the lexer. See below for more details.
 
 ### LexerController
+A class to generate intermediate objects to be passed to tokens as functions, it provides the methods to do basic changes to the Lexer without having access to the DFA and rules. It allows to increment lineno with increment_line() and pos with increment_pos() as well has having access to the buffer and params dict.
+
+A word on the fact that params is entirely accessible and actually points to the Lexer: we allow this instead of providing functions for reading/updating the params because it doesn't play a role in the inner logic of the lexer, thus it is ok to directly mutate it.
