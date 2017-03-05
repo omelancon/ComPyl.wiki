@@ -5,5 +5,6 @@ The rules are passed to the lexer as a list of tuples `(pattern, instruction, [t
 ## Instruction
 The second element in a rule-as-tuple is what we call the instruction. It tells the lexer what to do when the lexer finds a match. It can be of three types, `string`, `function` or `None`.
 
-### String
+### Instruction as string
 
+When the lexer finds a match and the instruction is a `string`, it simply return a `Token` with attribute `type` set to the instruction.
