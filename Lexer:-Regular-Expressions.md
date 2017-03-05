@@ -25,4 +25,14 @@ Python's `re` library allows the formation of patterns that go beyond regular ex
 
 `\` either escape a special character, allowing to match characters such as `*` or `?`, or signal a special sequence, discussed below.
 
-`|` or operator, the regexp `A|B` will match if it sees either A or B.
+`|` or operator, the regexp `A|B` will match if it sees either A or B, which can be regular expression themselves.
+
+`[]` match any character from a set. See below for sets.
+
+`[^]` the inverse operator `^` is only a special character if placed right after a `[`, it matches anything except the given set.
+
+`()` match the regular expression inside the parenthesis. By example `ab|c` matches "ab" or "ac" while `(ac)|b` matches "ac" or "b".
+
+## Sets
+
+## Escape sequences
