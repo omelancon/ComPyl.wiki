@@ -57,3 +57,17 @@ Finally, the `LexerController` has a **params** attribute of type `dict`. It can
 
 
 ## Tags
+The optional third argument of a rule, called a tag, is a string that can take specific values recognized by the lexer to change the behaviour of the rule. The allowed tags are the following.
+
+### "non_greedy"
+
+Tells the lexer to match the pattern lazily. This means that whenever the consumed string could match the pattern of the rule, then the instruction is executed. The main use of such a tag is to create matching that can consume arbitrary amount of characters, but are interrupted by a bounding sequence, this is often the case of comments. By example, if we wanted to implement a language which multi-line comments were enclosed by "(--" and "--)", we can easily write the rule as follows:
+
+```
+rule = [
+    ("\(--_*--\)", None, "non_greedy")
+...
+]
+```
+
+Without the "non_greedy" tag a string such as `"(-- some comment --) code` would be entirely consumed an return a syntax error. With the "non_greedy" tag, the lexer immediately returns on the ")".
