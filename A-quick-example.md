@@ -14,7 +14,6 @@ rules = [
     (r"if", "IF"),
     (r"else", "ELSE"),
     (r"print", "PRINT"),
-    (r"break", "BREAK"),
     (r"[a-zA-Z]+", "ID"),
     (r"0|([1-9][0-9]*)", "INT"),
     (r"\(", "L_PAR"),
