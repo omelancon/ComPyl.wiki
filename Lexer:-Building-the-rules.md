@@ -182,5 +182,7 @@ lexer = Lexer(
     terminal_actions=terminal_actions,
     params={'vowels': 0}
 )
+
+lexer.build()
 ```
 This lexer will match any word composed of lower case letters and the returned token will have information about the number of vowels in the word. The terminal action not only reset the number of vowels seen after words, but also after comments. This is especially useful when a large number of rules are given and writing a function instruction to reset `Lexer.params` for each would be long and not very elegant.
