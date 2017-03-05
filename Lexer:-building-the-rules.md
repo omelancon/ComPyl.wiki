@@ -29,7 +29,7 @@ In general, we recommend using only capital letters and underscores for instruct
 ### Instruction as function
 When the instruction is a function, its return value is taken as token type, thus it can be either a `string` or `None` which then behave as described above. Although, it allows to execute some code to act on the `Lexer` before returning the token type.
 
-Optionally, a second value can be returned. This value is directly stored in the `Token` as attribute `params`. This feature is intended to allow giving sub-types to the `Token` or counting anything else than the line number (by example, indentation level). Do not store the matched string or the line number in `params` as they are respectively accessible as `value` and `lineno`.
+Optionally, a second value can be returned. This value is directly stored in the `Token` as attribute `params` and can take any value even if `dict` is the natural choice to store parameters. This feature is intended to allow giving sub-types to the `Token` or counting anything else than the line number (by example, indentation level). Do not store the matched string or the line number in `params` as they are respectively accessible as `value` and `lineno`.
 
 The function should not be used to compute the token type to be returned, to return two different values, use two different rules, this is way more efficient.
 
@@ -53,6 +53,5 @@ It also provided methods to do basic changes to the `Lexer` without having acces
 In both cases `i` must be an `int` and can have be a negative value.
 
 
-It allows to increment lineno with increment_line() and pos with increment_pos() as well has having access to the buffer and params dict.
 
 A word on the fact that params is entirely accessible and actually points to the Lexer: we allow this instead of providing functions for reading/updating the params because it doesn't play a role in the inner logic of the lexer, thus it is ok to directly mutate it.
