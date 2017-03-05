@@ -103,12 +103,12 @@ rules = [
     (r"if", "IF"),
     (r"[a-zA-Z_]\w*" "ID"), # This regexp corresponds to what python's allowed variable names
     (r"0|([1-9][0-9]*)", "NUM"),
-    (r"\s+", None), # Ignores any white space character
     (r"\x2b", "PLUS"), # Alternate way to escape the + operator
     (r"=|(<-)", "ASSIGN"), # If we want to allow = of <- to assign to variables
     (r"={2}", "EQ),
     (r":", "COLON"),
     (r";", "SEMICOLON"),
+    (r"\s+", None), # Ignores any white space character
     (r"\(--_*--\)", None, "non_greedy"), # A multi-line comment, we use "non_greedy" so that _* does not consume the "-))"
     (r"#.*", None), # Pattern for pythonic comments, will match until the end of the line
 ]
