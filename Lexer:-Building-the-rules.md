@@ -1,5 +1,7 @@
 Building the lexer revolves mostly around writing down its rules. Once this is done, the lexer can be built and used to tokenize a string.
 
+# RegExp Rules
+
 The rules are passed to the lexer as a list of tuples `(pattern, instruction, [tag])`. In this section we will examine the `instruction` and `tag` arguments, the `pattern` are regular expression which are discussed in another section, but have a relatively straightforward syntax.
 
 ## Instruction
@@ -104,5 +106,5 @@ In the above example, only one token "MY_TOKEN" will be returned, but `my_instru
 
 The conclusion is that "trigger_on_contain" should be used carefully, but is safe when using short patterns not using repetition operators.
 
-## Global rule
+# Global rule
 TODO
