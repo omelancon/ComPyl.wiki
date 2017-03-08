@@ -7,7 +7,8 @@ ComPly is under development, this is an incomplete todo list of ideas and featur
 ### Parser
 
 * Infer token types in the parser rules by first recovering the parser tokens and then traversing the rules and recovering the lexer tokens (those which have not been seen as parser tokens)
-* Ponder on whether or not we want to allow parser rules as functions. This is what we did in lexer and would be more consistent
+* Ponder on whether or not we want to allow parser rules as functions. This is what we did in lexer and would be more consistent.
+* Reason not to do the above: in Parser, rules can be nested and recursive, which is not the case in the lexer
 * Since we cannot recover parser and lexer tokens, we can suggest that the user gives function the name of the returned token and try to recover it this way. Otherwise, we can simply enforce that used tokens be declared.
 
 ### Parser syntax
