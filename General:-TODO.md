@@ -16,3 +16,6 @@ ComPly is under development, this is an incomplete todo list of ideas and featur
 * Allow to pass rules as inner logic, but add syntax sugar by allowing string form as follows: "ID (COMMA ID)* ASSIGN EXP"
 * Also use + and ? and / for choices to contract rules: "ID EQ ID/EXP" would be a short hand for ["ID EQ EXP", "ID EQ ID"]
 * If we use the string syntactic sugar, we must force lexer and parser tokens to be composed only of upper, lower and underscore
+
+### General
+More exception subclass with for details
