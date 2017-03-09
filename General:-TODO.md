@@ -18,4 +18,4 @@ ComPly is under development, this is an incomplete todo list of ideas and featur
 * If we use the string syntactic sugar, we must force lexer and parser tokens to be composed only of upper, lower and underscore
 
 ### General
-More exception subclass with for details
+* More exception subclass with for details
