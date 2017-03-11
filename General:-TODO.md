@@ -14,7 +14,10 @@ ComPly is under development, this is an incomplete todo list of ideas and featur
 ### Parser syntax
 * Inner logic idea: ["ID", kleene(["COMMA", "ID"]), "ASSIGN", "EXP"]
 * Allow to pass rules as inner logic, but add syntax sugar by allowing string form as follows: "ID (COMMA ID)* ASSIGN EXP"
-* Also use + and ? and / for choices to contract rules: "ID EQ ID/EXP" would be a short hand for ["ID EQ EXP", "ID EQ ID"]
+* Also use + and ?, ex: "ID EQ L_PAR (EXP COMMA)+ R_PAR"
+* Rules can be dict of list of tuples.
+* As last argument each rule must be given a function that returns the value of the created Token, or None if it has no value
+* Such functions take as argument the return value of each of the word, the token in the case of a lexer token
 * If we use the string syntactic sugar, we must force lexer and parser tokens to be composed only of upper, lower and underscore
 
 ### General
