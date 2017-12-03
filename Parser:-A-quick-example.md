@@ -33,7 +33,7 @@ class If:
     def __init__(self, *args)
         self.cond = args[1]
         self.if_stat = args[3]
-        self.else_stat = args[5] if len(args) > 5 else None
+        self.else_stat = args[4] if len(args) > 5 else None
 
 class Declaration:
     def __init__(self, *args):
@@ -49,9 +49,11 @@ rules = {
         ('stat stats', lambda x, y: [x] + y)
     ],
     'stat': [
-        ('IF VAR THEN stat END', IF),
-        ('IF VAR THEN stat ELSE stat END', IF),
+        ('IF VAR THEN stat else_block? END', IF),
         ('VAR EQUAL INT', DECLARATION)
+    ],
+    'else_block : [
+        ('ELSE stat', lambda x, y: y)
     ]
 }
 
