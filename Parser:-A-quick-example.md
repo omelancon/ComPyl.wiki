@@ -58,7 +58,7 @@ rules = {
     ]
 }
 
-parser = Parser(rules=rules, terminal='code'
+parser = Parser(rules=rules, terminal='code')
 parser.build()
 ```
 
