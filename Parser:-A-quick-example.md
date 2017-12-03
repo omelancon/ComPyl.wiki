@@ -90,3 +90,23 @@ while token:
 
 output = parser.end() # Code object
 ```
+
+Here, `parser.end()` indicates to the parser that we reached the end of the stream/string/file, making it output the result if it is syntactically correct.
+
+## Saving the Lexer for later
+
+In the same way as for the Lexer object, you can save and load the Parser. For that it suffices to use the `save` method of `Parser`.
+
+```
+parser.save("my_parser.p")
+```
+
+Then it is possible to load back the parser.
+
+```
+from ComPyl import Parser
+
+loaded_parser = Parser.load("my_parser.p")
+```
+
+ComPyl uses the `Dill` library to store the `Parser` object in a file and load it.
