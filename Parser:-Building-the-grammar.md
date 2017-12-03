@@ -30,3 +30,7 @@ Rules must be passed to the parser as a `dict` with keys being the token to whic
 ### Pattern
 
 A pattern such as `'VAR EQUAL NUMBER'` represents a sequence of token that can be reduced (to `statement` in this case). A pattern can be either given as a list of tokens as strings, but it is cleaner and more readable to write it as a single string where token types are separated by spaces.
+
+Token types as written in the patterns can only be formed of letters, numbers and underscore characters. This is to avoid collision with token types used internally by ComPyl.
+
+Notice that in the above example we used uppercases for lexer tokens, that is token that were formed by the lexer and are not product of a reduction, and lowercases for parser tokens. This is a good practice to make your grammar more readable.
