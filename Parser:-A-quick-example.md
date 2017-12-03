@@ -1,1 +1,1 @@
-TODO
+It is recommended you at least read [a quick lexer example](https://github.com/omelancon/ComPyl/wiki/Lexer:-A-quick-example) before continuing.
