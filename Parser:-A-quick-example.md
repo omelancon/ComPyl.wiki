@@ -65,4 +65,4 @@ Hopefully this grammar contains no error and the Parser object is now ready to p
 
 ## Optional Token
 
-You might have noticed that we wrote `else_block?` in the reduction rule for `stat`. The `?` indicates the token is optional. If an optional token is not present in the pattern, the reducer function will be passed `None` instead.
+You might have noticed that we wrote `else_block?` in the reduction rule for `stat`. The `?` indicates the token is optional. If an optional token is not present in the pattern, the reducer function will be passed `None` instead. In that specific example it means that whenever we reduce `IF VAR THEN stat END`, then the function `If` is given `None` as fifth argument and the value of `END` is passed as sixth argument.
