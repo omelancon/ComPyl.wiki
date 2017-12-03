@@ -20,7 +20,7 @@ rules1 = [
 ]
 
 rules2 = [
-    ("(foo)|(bar)": "ID")
+    ("(foo)|(bar)", "ID")
 ]
 ```
 
