@@ -27,4 +27,6 @@ Rules must be passed to the parser as a `dict` with keys being the token to whic
 }
 ```
 
-### Pattern 
+### Pattern
+
+A pattern such as `'VAR EQUAL NUMBER'` represents a sequence of token that can be reduced (to `statement` in this case). A pattern can be either given as a list of token types as strings, but it is cleaner and more readable to write it as a single string where token types are separated by spaces.
