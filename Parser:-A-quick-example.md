@@ -33,7 +33,7 @@ class If:
     def __init__(self, *args)
         self.cond = args[1]
         self.if_stat = args[3]
-        self.else_stat = args[4] if len(args) > 5 else None
+        self.else_stat = args[4]
 
 class Declaration:
     def __init__(self, *args):
@@ -61,4 +61,8 @@ parser = Parser(rules=rules, terminal='code'
 parser.build()
 ```
 
-Hopefully this grammar contains no conflicts and the Parser object is now ready to parse.
+Hopefully this grammar contains no error and the Parser object is now ready to parse.
+
+## Optional Token
+
+You might have noticed that we wrote `else_block?` in the reduction rule for `stat`. The `?` indicates the token is optional. If an optional token is not present in the pattern, the reducer function will be passed `None` instead.
