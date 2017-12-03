@@ -1,6 +1,6 @@
 By now, you probably have a working [Lexer](https://github.com/omelancon/ComPyl/wiki/Lexer:-A-quick-example) that can output a stream of Tokens from a string. We will now demonstrate of to link this Lexer to a Parser to obtain a compiler that recognize an LR(1) grammar.
 
-For the sake of the example, let's define a simple Lexer with the following rules:
+For the sake of the example, let's use this simple Lexer with the following rules:
 
 ```
 rules = [
@@ -18,3 +18,39 @@ lexer.set_line_rule("\n")
 lexer.build()
 ```
 
+## Parser
+
+### Creating the parser
+
+We first write down the rules our parser should accept. Rules are given as a `dict` which keys are the token to which the parser will reduce our stream and values are lists of rules given as tuples. Note that contrary to a lexer, a parser attempts to reduce a stream of token to an abstract syntax tree, so we need to provide it functions to build the nodes of such a tree. A good way to do this is to define classes which elements will be our nodes and pass the constructors to the parser.
+
+```
+class Code:
+    def __init__(self, stats):
+        self.stats = stats
+
+class If:
+    def __init__(self, *args)
+        self.cond = args[1]
+        self.if_stat = args[3]
+        self.else_stat = args[5] if len(args) > 5 else None
+
+class Declaration:
+    def __init__(self, *args):
+        self.var = args[0]
+        self.value = int(args[2])
+
+rules = {
+    'code': [
+        ('stats', Code)
+    ],
+    'stats': [
+        ('stat', lambda x: x),
+        ('stat stats', lambda x, y: [x] + y),
+        ('VAR EQUAL INT', DECLARATION)
+    ],
+    'stat': [
+        ('IF VAR THEN stat END', IF),
+        ('IF VAR THEN stat ELSE stat END', IF)
+}
+```
