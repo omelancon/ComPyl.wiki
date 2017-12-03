@@ -80,11 +80,11 @@ if y then x = 2 end
 """
 
 lexer.read(buffer)
-token = lexer.lex()
+token = lexer.lex() # Token object
 
 while token:
     parser.parse(token)
-    t = lexer.lex()
+    t = lexer.lex() # Token object
 
-output = parser.end()
+output = parser.end() # Code object
 ```
