@@ -10,7 +10,8 @@ rules = [
     (r"end", "END"),
     (r"=", "EQUAL"),
     (r"[0-9]+", "INT"),
-    (r"[a-zA-Z]+", "VAR")
+    (r"[a-zA-Z]+", "VAR"),
+    (r" ", None)
 ]
 
 lexer = Lexer(rules=rules)
@@ -63,6 +64,27 @@ parser.build()
 
 Hopefully this grammar contains no error and the Parser object is now ready to parse.
 
-## Optional Token
+### Optional Token
 
 You might have noticed that we wrote `else_block?` in the reduction rule for `stat`. The `?` indicates the token is optional. If an optional token is not present in the pattern, the reducer function will be passed `None` instead. In that specific example it means that whenever we reduce `IF VAR THEN stat END`, then the function `If` is given `None` as fifth argument and the value of `END` is passed as sixth argument.
+
+### Using the parser
+
+We will now link the lexer we defined earlier to the parser and test it on some code.
+
+```
+buffer = """
+x = 1
+if x then y = 1 else y = 4 end
+if y then x = 2 end
+"""
+
+lexer.read(buffer)
+token = lexer.lex()
+
+while token:
+    parser.parse(token)
+    t = lexer.lex()
+
+output = parser.end()
+```
