@@ -1,4 +1,4 @@
-Let's get started with a simple example to give the user an idea of the syntax, basic features and capabilities of ComPyl. We will create a simple language, that will allow basic operations such as arithmetic, loops, booleans operations and printing.
+Let's get started with a simple example to give the user an idea of the syntax, basic features and capabilities of ComPyl's Lexer. We will create a simple language, that will allow basic operations such as arithmetic, loops, booleans operations and printing.
 
 ## Lexer
 
