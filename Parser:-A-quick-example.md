@@ -46,11 +46,15 @@ rules = {
     ],
     'stats': [
         ('stat', lambda x: x),
-        ('stat stats', lambda x, y: [x] + y),
-        ('VAR EQUAL INT', DECLARATION)
+        ('stat stats', lambda x, y: [x] + y)
     ],
     'stat': [
         ('IF VAR THEN stat END', IF),
-        ('IF VAR THEN stat ELSE stat END', IF)
+        ('IF VAR THEN stat ELSE stat END', IF),
+        ('VAR EQUAL INT', DECLARATION)
+    ]
 }
+
+parser = Parser(rules=rules, terminal='code'
+parser.build()
 ```
