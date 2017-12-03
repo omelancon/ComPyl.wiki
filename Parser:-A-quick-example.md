@@ -60,3 +60,5 @@ rules = {
 parser = Parser(rules=rules, terminal='code'
 parser.build()
 ```
+
+Hopefully this grammar contains no conflicts and the Parser object is now ready to parse.
