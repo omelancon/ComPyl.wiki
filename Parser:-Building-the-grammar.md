@@ -4,7 +4,8 @@ A Parser is defined by a set of reduction rules and a terminal token (or more). 
 
 Rules must be passed to the parser as a `dict` with keys being the token to which patterns are reduced and values are a list of tuples. These tuples take the shape `(pattern, reducer)`. An example of rules under the correct format would look like this.
 
-`{
+```
+{
     'start': [
         ('imports? statements', my_reducer),
     ],
@@ -23,6 +24,7 @@ Rules must be passed to the parser as a `dict` with keys being the token to whic
         ('VAR EQUAL NUMBER', my_declaration_reducer)
         ('PRINT VAR', my_print_reducer)
     ]
-}`
+}
+```
 
 ### Pattern 
