@@ -67,9 +67,17 @@ In this example `VAR`, `EQUAL` and `NUMBER` being capitalized indicates they are
 The return value can be anything, thus the following would be valid reducers:
 
 ```
-lambda var, _, num: [var, num]
-lambda *args: args
-lambda var, eq, num: {'var': var, 'eq': eq, 'num': num}
+def reducer1(var, _, num):
+    return [var, num]
+
+def reducer2(*args):
+    return args
+
+def reducer3(var, eq, num):
+    return {'var': var, 'eq': eq, 'num': num}
+
+# It would be also practical to use a lambda an declare it inline in the rules
+lambda *args: len(args)
 ```
 
 ### Lexer's Token
