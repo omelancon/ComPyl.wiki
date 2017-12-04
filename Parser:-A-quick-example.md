@@ -93,7 +93,7 @@ output = parser.end() # Code object
 
 Here, `parser.end()` indicates to the parser that we reached the end of the stream/string/file, making it output the result if it is syntactically correct.
 
-## Saving the Lexer for later
+## Saving the Parser for later
 
 In the same way as for the Lexer object, you can save and load the Parser. For that it suffices to use the `save` method of `Parser`.
 
