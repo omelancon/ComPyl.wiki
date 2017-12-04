@@ -98,3 +98,21 @@ def declaration_reducer(var, eq, num):
 ```
 
 You can read more about Tokens [here](https://github.com/omelancon/ComPyl/wiki/Lexer:-Token).
+
+### Class constructor as reducer
+
+A neat way to define reducer is to declare a class and use its constructor.
+
+```python
+class IfStatement:
+    def __init__(if_token, cond, _, if_stat, __):
+        self.lineno = if.lineno
+        self.cond = cond
+        self.if_stat = if_stat
+
+rules = {
+    'if_statement': [
+        ('IF cond THEN stat END', IfStatement)
+    ]
+}
+```
