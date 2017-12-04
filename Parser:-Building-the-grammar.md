@@ -4,7 +4,7 @@ A Parser is defined by a set of reduction rules and a terminal token (or more). 
 
 Rules must be passed to the parser as a `dict` with keys being the token to which patterns are reduced and values are a list of tuples. These tuples take the shape `(pattern, reducer)`. An example of rules under the correct format would look like this.
 
-```
+```python
 {
     'start': [
         ('imports? statements', my_reducer),
@@ -29,7 +29,7 @@ Rules must be passed to the parser as a `dict` with keys being the token to whic
 
 Or in general:
 
-```
+```python
 {
     [token name]: [
         ([pattern], [reducer]),
@@ -51,7 +51,7 @@ Notice that in the above example we used uppercases for lexer tokens, that is to
 
 A reducer is a function that takes the values associated to the tokens in a given `pattern` as arguments and returns a value to associate with the new token. Let's have an example with one of the rules seen above.
 
-```
+```python
 {
     'statement': [
             ('VAR EQUAL NUMBER', my_reducer)
@@ -66,7 +66,7 @@ In this example `VAR`, `EQUAL` and `NUMBER` being capitalized indicates they are
 
 The return value can be anything, thus the following would be valid reducers:
 
-```
+```python
 def reducer1(var, _, num):
     return [var, num]
 
