@@ -99,6 +99,14 @@ def declaration_reducer(var, eq, num):
 
 You can read more about Tokens [here](https://github.com/omelancon/ComPyl/wiki/Lexer:-Token).
 
+### Optional tokens
+
+In the opening example we saw that we can have patterns of the form `'imports? statements'`. The `?` indicates that the token `import` is optional.
+
+For our grammar this is equivalent to having two reduction patterns: `'imports statements'` and `'statements'`.
+
+Although this does not mean that the reducer receives less arguments when the token is not present, instead the corresponding positional argument will be `None`.
+
 ### Class constructor as reducer
 
 A neat way to define reducer is to declare a class and use its constructor.
@@ -116,11 +124,3 @@ rules = {
     ]
 }
 ```
-
-### Optional tokens
-
-In the opening example we saw that we can have patterns of the form `'imports? statements'`. The `?` indicates that the token `import` is optional.
-
-For our grammar this is equivalent to having two reduction patterns: `'imports statements'` and `'statements'`.
-
-Although this does not mean that the reducer receives less arguments when the token is not present, instead the corresponding positional argument will be `None`.
