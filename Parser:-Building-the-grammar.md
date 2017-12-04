@@ -1,6 +1,6 @@
 A Parser is defined by a set of reduction rules and a terminal token (or more). Once you know how to write down your rules, your parser is redy to parse, provided your grammar has no conflicts.
 
-## Rules format
+# Rules
 
 Rules must be passed to the parser as a `dict` with keys being the token to which patterns are reduced and values are a list of tuples. These tuples take the shape `(pattern, reducer)`. An example of rules under the correct format would look like this.
 
@@ -27,9 +27,9 @@ Rules must be passed to the parser as a `dict` with keys being the token to whic
 }
 ```
 
-### Pattern
+## Pattern
 
-A pattern such as `'VAR EQUAL NUMBER'` represents a sequence of token that can be reduced (to `statement` in this case). A pattern can be given as a list of strings, but it is cleaner and more readable to write it as a single string where token types are separated by spaces.
+A pattern is a string that represents a sequence of tokens that can be reduced.
 
 Token types as written in the patterns can only be formed of letters, numbers and underscore characters. This is to avoid collision with token types used internally by ComPyl.
 
