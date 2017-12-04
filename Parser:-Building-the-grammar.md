@@ -116,3 +116,9 @@ rules = {
     ]
 }
 ```
+
+### Optional tokens
+
+In the opening example we saw that we can have patterns of the form `'imports? statements'`. The `?` indicates that the token `import` is optional.
+
+For our grammar this is equivalent to having two reduction patterns: `'imports statements'` and `'statements'`
