@@ -54,9 +54,10 @@ A reducer is a function that takes the tokens in a given `pattern` as arguments 
 ```
 {
     'statement': [
-            ('VAR EQUAL NUMBER', my_declaration_reducer)
-            ('PRINT VAR', my_print_reducer)
+            ('VAR EQUAL NUMBER', my_reducer)
         ]
     ...
 }
 ```
+
+Here `my_reducer` is a function that takes three arguments, the token `VAR`, the token `EQUAL` and the token `NUMBER`. It then outputs the token `statement`.
