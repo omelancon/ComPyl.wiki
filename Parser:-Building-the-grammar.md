@@ -35,7 +35,8 @@ Or in general
         ([pattern], [reducer]),
         ([pattern], [reducer]),
         ...
-    ]
+    ],
+    ...
 }
 ```
 
