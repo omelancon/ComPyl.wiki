@@ -82,4 +82,8 @@ lambda *args: len(args)
 
 ### Lexer's Token
 
-The values associated to the tokens in the pattern that are reduced will be the one returned by the reducer provided in the rules. Although atomic tokens that come from a Lexer were never reduced and thus they will provide a [Token object](https://github.com/omelancon/ComPyl/wiki/Lexer:-Building-the-rules#instruction-as-function).
+The values associated to the tokens in the pattern that are reduced will be the one returned by the reducer provided in the rules. Although atomic tokens that come from a Lexer were never reduced and thus they will provide a Token object.
+
+A Token has the following attributes: `type`, `value`, `pos`, `end_pos`, `lineno `and `params`.
+
+You can read more about Tokens [here](https://github.com/omelancon/ComPyl/wiki/Lexer:-Token).
