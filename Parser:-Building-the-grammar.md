@@ -60,6 +60,16 @@ A reducer is a function that takes the values associated to the tokens in a give
 }
 ```
 
-Here `my_reducer` is a function that takes three arguments, the value behind the token `VAR`, the value behind `EQUAL` and the value behind `NUMBER`. It then outputs the value to associate with the token `statement` that is created by reducing. In this example `VAR`, `EQUAL` and `NUMBER` being capitalized indicates they are atomic tokens from the lexer, thus `my_reducer` will receive [Token objects](https://github.com/omelancon/ComPyl/wiki/Parser:-Building-the-grammar#lexers-token).
+Here `my_reducer` is a function that takes three arguments, the value behind the token `VAR`, the value behind `EQUAL` and the value behind `NUMBER`. It then outputs the value to associate with the token `statement` that is created by reducing. 
+
+In this example `VAR`, `EQUAL` and `NUMBER` being capitalized indicates they are atomic tokens from the lexer, thus `my_reducer` will receive [Token objects](https://github.com/omelancon/ComPyl/wiki/Parser:-Building-the-grammar#lexers-token).
+
+The return value can be anything, thus the following would be valid reducers:
+
+```
+lambda var, _, num: [var, num]
+lambda *args: args
+lambda var, eq, num: {'var': var, 'eq': eq, 'num': num}
+```
 
 ### Lexer's Token
