@@ -49,4 +49,14 @@ Notice that in the above example we used uppercases for lexer tokens, that is to
 
 ## Reducer
 
-A reducer is a function that takes the tokens in a given `pattern` as arguments an returns the new token.
+A reducer is a function that takes the tokens in a given `pattern` as arguments an returns the new token. Let's have an example with one of the rules seen above.
+
+```
+{
+    'statement': [
+            ('VAR EQUAL NUMBER', my_declaration_reducer)
+            ('PRINT VAR', my_print_reducer)
+        ]
+    ...
+}
+```
