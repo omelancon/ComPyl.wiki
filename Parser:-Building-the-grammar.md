@@ -1,4 +1,4 @@
-A Parser is defined by a set of reduction rules and a terminal token (or more). Once you know how to write down your rules, your parser is redy to parse, provided your grammar has no conflicts.
+A Parser is defined by a set of reduction rules and a terminal token (or more). Once you know how to write down your rules, your parser is ready to parse, provided your grammar has no conflicts.
 
 # Rules
 
@@ -27,7 +27,7 @@ Rules must be passed to the parser as a `dict` with keys being the token to whic
 }
 ```
 
-Or in general
+Or in general:
 
 ```
 {
@@ -48,3 +48,5 @@ Token types as written in the patterns can only be formed of letters, numbers an
 Notice that in the above example we used uppercases for lexer tokens, that is token that were formed by the lexer and are not product of a reduction, and lowercases for parser tokens. This is a good practice to make your grammar more readable.
 
 ## Reducer
+
+A reducer is a function that takes the tokens in a given `pattern` as arguments an returns the new token.
