@@ -86,4 +86,15 @@ The values associated to the tokens in the pattern that are reduced will be the 
 
 A Token has the following attributes: `type`, `value`, `pos`, `end_pos`, `lineno `and `params`.
 
+We can thus make a reducer that recovers specific attributes of those Tokens.
+
+```python
+def declaration_reducer(var, eq, num):
+    return {
+        var: var.value,
+        value: int(num.value),
+        lineno: var.lineno
+    }
+```
+
 You can read more about Tokens [here](https://github.com/omelancon/ComPyl/wiki/Lexer:-Token).
