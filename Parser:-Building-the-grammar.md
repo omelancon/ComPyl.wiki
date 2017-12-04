@@ -121,4 +121,6 @@ rules = {
 
 In the opening example we saw that we can have patterns of the form `'imports? statements'`. The `?` indicates that the token `import` is optional.
 
-For our grammar this is equivalent to having two reduction patterns: `'imports statements'` and `'statements'`
+For our grammar this is equivalent to having two reduction patterns: `'imports statements'` and `'statements'`.
+
+Although this does not mean that the reducer receives less arguments when the token is not present, instead the corresponding positional argument will be `None`.
