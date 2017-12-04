@@ -27,6 +27,18 @@ Rules must be passed to the parser as a `dict` with keys being the token to whic
 }
 ```
 
+Or in general
+
+```
+{
+    [token name]: [
+        ([pattern], [reducer]),
+        ([pattern], [reducer]),
+        ...
+    ]
+}
+```
+
 ## Pattern
 
 A pattern is a string that represents a sequence of tokens that can be reduced.
@@ -34,3 +46,5 @@ A pattern is a string that represents a sequence of tokens that can be reduced.
 Token types as written in the patterns can only be formed of letters, numbers and underscore characters. This is to avoid collision with token types used internally by ComPyl.
 
 Notice that in the above example we used uppercases for lexer tokens, that is token that were formed by the lexer and are not product of a reduction, and lowercases for parser tokens. This is a good practice to make your grammar more readable.
+
+## Reducer
