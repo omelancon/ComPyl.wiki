@@ -33,7 +33,6 @@ Or in general
 {
     [token name]: [
         ([pattern], [reducer]),
-        ([pattern], [reducer]),
         ...
     ],
     ...
