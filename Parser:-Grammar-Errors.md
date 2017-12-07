@@ -38,6 +38,24 @@ shift/reduce: IF IF stat . ELSE  can shift or reduce to
 
 What this means is that when encountering a nested if-else statement, the parser cannot decide if the upcoming else block belong to the outer or to the inner if-else statement.
 
+There are different language design choices that can solve the issue. One would be to make the else block mandatory, indicating that the else block will always belong to the inner if-else statement.
+
+Another commonly used choice is to add a closing token to the if-else statement
+
+```
+rules = {
+    'stat': [
+        ('IF stat ELSE stat SEMICOLON', if_else_statement_reducer),
+        ('IF stat SEMICOLON', if_statement_reducer)
+    ]
+}
+
+parser = Parser(rules=rules, terminal='state')
+parser.build()
+```
+
+This grammar will be built without conflicts.
+
 
 
 ## reduce/reduce
