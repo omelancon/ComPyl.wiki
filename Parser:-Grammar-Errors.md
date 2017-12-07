@@ -128,6 +128,8 @@ What the previous rules do is make sure that to reduce a `'exp'` token, in the s
 
 ## reduce/reduce
 
+
+
 # Reduction cycles
 
 Reduction cycles happen when the parser could, through one or more steps, reduce a token to itself and cause an infinite loop. This kind of error will only happen if there is a chain of one-to-one reduction of the form `A -> B -> C -> ... -> A`, thus it is easy to identify and fix.
