@@ -8,16 +8,9 @@ When the parser fails to build the grammar due to conflicts, it will raise a `Gr
 
 ```
 Grammar errors detected | x reduce/reduce | y shift/reduce
-reduce/reduce: [SOME SEQUENCE OF TOKENS] . [SOME LOOKOUT] can reduce to
-               [SOME REDUCED SEQUENCE] . [SOME LOOKOUT]
-               [SOME OTHER REDUCED SEQUENCE] . [SOME LOOKOUT]
-[MORE reduce/reduce CONFLICTS]
-shift/reduce: [SOME SEQUENCE OF TOKENS] . [SOME LOOKOUT]  can shift or reduce to
-              [SOME REDUCED SEQUENCE] . [SOME LOOKOUT]
-[MORE shift/reduce CONFLICTS]
+[A LIST OF reduce/reduce CONFLICTS]
+[A LIST OF shift/reduce CONFLICTS]
 ```
-
-
 
 ## shift/reduce
 ```
@@ -31,6 +24,8 @@ rules = {
 parser = Parser(rules=rules, terminal='state')
 parser.build()
 ```
+
+
 
 ## reduce/reduce
 
