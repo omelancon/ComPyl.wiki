@@ -124,3 +124,19 @@ rules = {
     ]
 }
 ```
+
+## Terminal token
+
+To define a grammar, at least one terminal token must also be provided with the rules. A string is accepted in a grammar only if after being fully reduced it yields a terminal token. A terminal token is provided like so
+
+```
+parser = Parser(rules=my_rules, terminal='start')
+parser.build()
+```
+
+Although it is also possible to provide multiple terminal token through a list
+
+```
+parser = Parser(rules=my_rules, terminal=['start', 'statements'])
+parser.build()
+```
