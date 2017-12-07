@@ -13,6 +13,9 @@ Grammar errors detected | x reduce/reduce | y shift/reduce
 ```
 
 ## shift/reduce
+
+A shift/reduce conflict means that there exist a sequence of tokens after which the parser will not know whether it should reduce or consume more tokens to reduce later. This often happen when the priority of some operation is not well defined such as in the dangling else problem.
+
 ```
 rules = {
     'stat': [
@@ -24,6 +27,16 @@ rules = {
 parser = Parser(rules=rules, terminal='state')
 parser.build()
 ```
+
+This will raise a `GrammarError` with the following message
+
+```
+Grammar errors detected | 1 shift/reduce
+shift/reduce: IF IF stat . ELSE  can shift or reduce to
+              IF stat . ELSE
+```
+
+What this means is that when encountering a nested if-else statement, the parser cannot decide if the upcoming else block belong to the outer or to the inner if-else statement.
 
 
 
