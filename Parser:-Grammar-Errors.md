@@ -106,17 +106,17 @@ To fix that problem, we must provide an order of operations through our rules li
 ```
 rules = {
     'exp': [
-        ('factor PLUS exp', lambda x: x),
-        ('factor', lambda x: x)
+        ('factor PLUS factor', Addition),
+        ('factor', lambda x: Factor)
     ],
     'factor': [
-        ('atomic TIMES factor', lambda x: x),
-        ('atomic', lambda x: x)
+        ('atomic TIMES atomic', Multiplication),
+        ('atomic', Atomic)
     ],
     'atomic':[
-        ('NUMBER', lambda x: x),
-        ('VARIABLE', lambda x: x),
-        ('LEFT_PAR exp RIGHT_PAR', lambda x: x)
+        ('NUMBER', Number),
+        ('VARIABLE', Variable),
+        ('LEFT_PAR exp RIGHT_PAR', lambda _, e, __: e)
     ]
 }
 
