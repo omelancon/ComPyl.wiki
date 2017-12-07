@@ -67,11 +67,11 @@ Another common `shift/reduce` is caused by not defining an order of operations w
 ```
 rules = {
     'exp': [
-        ('exp PLUS exp', lambda x: x),
-        ('exp TIMES exp', lambda x: x),
-        ('LEFT_PAR exp RIGHT_PAR', lambda x: x),
-        ('NUMBER', lambda x: x),
-        ('VARIABLE', lambda x: x)
+        ('exp PLUS exp', PlusReducer),
+        ('exp TIMES exp', TimesReducer),
+        ('LEFT_PAR exp RIGHT_PAR', ParenthesesReducer),
+        ('NUMBER', Number),
+        ('VARIABLE', Variable)
     ]
 }
 
@@ -100,6 +100,31 @@ shift/reduce: exp TIMES exp . PLUS  can shift or reduce to
 shift/reduce: exp TIMES exp . TIMES  can shift or reduce to
               exp . TIMES
 ```
+
+To fix that problem, we must provide an order of operations through our rules like so.
+
+```
+rules = {
+    'exp': [
+        ('factor PLUS exp', lambda x: x),
+        ('factor', lambda x: x)
+    ],
+    'factor': [
+        ('atomic TIMES factor', lambda x: x),
+        ('atomic', lambda x: x)
+    ],
+    'atomic':[
+        ('NUMBER', lambda x: x),
+        ('VARIABLE', lambda x: x),
+        ('LEFT_PAR exp RIGHT_PAR', lambda x: x)
+    ]
+}
+
+parser=Parser(rules=rules, terminal='exp')
+parser.build()
+```
+
+What the previous rules do is make sure that to reduce a `'exp'` token, in the string, say `x + (y * 10)`, it must previously have passed by the step allowing the reduction comprising the `'TIMES'` token, thus giving priority to the multiplication as desired. This grammar then builds without error.
 
 ## reduce/reduce
 
