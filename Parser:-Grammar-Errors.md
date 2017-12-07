@@ -32,4 +32,4 @@ reduce cycle: the following reduction will never terminate
               A -> B -> C -> A
 ```
 
-Notice that when a reduce cycle error exist the parser will not attempt to generate the parsing table for the grammar. So the grammar may still have conflicts but will not attempt to search for them.
+Notice that when a reduce cycle error exists the parser will not attempt to generate the parsing table for the grammar. So the grammar may still have conflicts but will not attempt to search for them.
