@@ -14,7 +14,11 @@ Grammar errors detected | x reduce/reduce | y shift/reduce
 
 ## shift/reduce
 
-A shift/reduce conflict means that there exist a sequence of tokens after which the parser will not know whether it should reduce or consume more tokens to reduce later. This often happen when the priority of some operation is not well defined such as in the dangling else problem.
+A shift/reduce conflict means that there exist a sequence of tokens after which the parser will not know whether it should reduce or consume more tokens to reduce later. Here are common examples of shift/reduce conflicts.
+
+### Dangling else conflict
+
+One of the most common `shift/reduce` arises when the priority of some operation is not well defined such as in the dangling else problem.
 
 ```
 rules = {
@@ -56,7 +60,46 @@ parser.build()
 
 This grammar will be built without conflicts.
 
+### Order of arithmetic operations
 
+Another common `shift/reduce` is caused by not defining an order of operations when parsing arithmetic.
+
+```
+rules = {
+    'exp': [
+        ('exp PLUS exp', lambda x: x),
+        ('exp TIMES exp', lambda x: x),
+        ('LEFT_PAR exp RIGHT_PAR', lambda x: x),
+        ('NUMBER', lambda x: x),
+        ('VARIABLE', lambda x: x)
+    ]
+}
+
+parser=Parser(rules=rules, terminal='exp')
+parser.build()
+```
+
+In this example, the string `x + y * 10` is syntactically correct, but it is ambiguous whether we meant `x + (y * 10)` of `(x + y) * 10` as rules allow to reduce to both of these. That is why we receive multiple errors regarding `shift/reduce` conflicts.
+
+```
+Grammar errors detected | 8 shift/reduce
+shift/reduce: LEFT_PAR exp PLUS exp . PLUS  can shift or reduce to
+              LEFT_PAR exp . PLUS
+shift/reduce: LEFT_PAR exp PLUS exp . TIMES  can shift or reduce to
+              LEFT_PAR exp . TIMES
+shift/reduce: LEFT_PAR exp TIMES exp . PLUS  can shift or reduce to
+              LEFT_PAR exp . PLUS
+shift/reduce: LEFT_PAR exp TIMES exp . TIMES  can shift or reduce to
+              LEFT_PAR exp . TIMES
+shift/reduce: exp PLUS exp . PLUS  can shift or reduce to
+              exp . PLUS
+shift/reduce: exp PLUS exp . TIMES  can shift or reduce to
+              exp . TIMES
+shift/reduce: exp TIMES exp . PLUS  can shift or reduce to
+              exp . PLUS
+shift/reduce: exp TIMES exp . TIMES  can shift or reduce to
+              exp . TIMES
+```
 
 ## reduce/reduce
 
