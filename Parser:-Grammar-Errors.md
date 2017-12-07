@@ -19,8 +19,8 @@ A shift/reduce conflict means that there exist a sequence of tokens after which 
 ```
 rules = {
     'stat': [
-        ('IF stat ELSE stat', lambda x: x),
-        ('IF stat', lambda x: x)
+        ('IF stat ELSE stat', if_else_statement_reducer),
+        ('IF stat', if_statement_reducer)
     ]
 }
 
