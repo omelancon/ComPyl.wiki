@@ -2,7 +2,7 @@ If a grammar has errors, either reduction cycles or conflicts, ComPyl will raise
 
 # Conflicts
 
-Conflicts are the most common error encountered by a LR(1) parser. At every step the parser takes, it can only know about one token ahead. Thus it is possible that the parser is unable to know, with a single lookahead, what action should be taken at a given step. There are two types of conflict: `shift/reduce` conflicts mean that the parser could reduce right away or shift to the next token in hope of reducing later. `reduce/reduce` conflicts mean that the parser knows it should reduce, but it has more than one rule of reduction at that given step.
+Conflicts are the most common error encountered by a LR(1) parser. At every step the parser takes, it can only know about one token ahead. Thus it is possible that the parser is unable to know, with a single lookahead, what action should be taken at a given step. There are two types of conflict: `shift/reduce` conflicts mean that the parser could reduce right away or shift to the next token in hope of reducing later, while `reduce/reduce` conflicts mean that the parser knows it should reduce, but it has more than one rule of reduction at that given step.
 
 ## shift/reduce
 
