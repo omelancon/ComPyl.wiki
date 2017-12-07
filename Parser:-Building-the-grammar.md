@@ -1,4 +1,4 @@
-A Parser is defined by a set of reduction rules and a terminal token (or more). Once you know how to write down your rules, your parser is ready to parse, provided your grammar has no conflicts.
+A Parser is defined by a set of reduction rules and a terminal token (or more). Once you know how to write down your rules, your parser is ready to parse, provided your grammar has no [conflicts](https://github.com/omelancon/ComPyl/wiki/Parser:-Grammar-Errors).
 
 # Rules
 
