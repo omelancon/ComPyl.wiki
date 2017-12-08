@@ -165,8 +165,10 @@ Suppose the following grammar is used to parse a list that either contains lette
 
 ```python
 rules = {
-    'list': [('list_of_letters', reduce_list_of_letters),
-             ('list_of_numbers', reduce_list_of_numbers)],
+    'list': [
+        ('list_of_letters', reduce_list_of_letters),
+        ('list_of_numbers', reduce_list_of_numbers)
+    ],
     'list_of_letters': [
         ('', lambda: []),
         ('LETTER list_of_letters', lambda hd, tl: [hd] + tl)
