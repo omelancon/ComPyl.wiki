@@ -60,7 +60,7 @@ parser.build()
 
 This grammar will be built without conflicts.
 
-### Order of arithmetic operations
+### Priority of arithmetic operations
 
 Another common `shift/reduce` is caused by not defining an order of operations when parsing arithmetic.
 
