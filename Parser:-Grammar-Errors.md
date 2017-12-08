@@ -20,7 +20,7 @@ A shift/reduce conflict means that there exist a sequence of tokens after which 
 
 One of the most common `shift/reduce` arises when the priority of some operation is not well defined such as in the dangling else problem.
 
-```
+```python
 rules = {
     'stat': [
         ('IF stat ELSE stat', if_else_statement_reducer),
@@ -46,7 +46,7 @@ There are different language design choices that can solve the issue. One would 
 
 Another commonly used choice is to add a closing token to the if-else statement
 
-```
+```python
 rules = {
     'stat': [
         ('IF stat ELSE stat SEMICOLON', if_else_statement_reducer),
@@ -64,7 +64,7 @@ This grammar will be built without conflicts.
 
 Another common `shift/reduce` is caused by not defining an order of operations when parsing arithmetic.
 
-```
+```python
 rules = {
     'exp': [
         ('exp PLUS exp', PlusReducer),
@@ -103,7 +103,7 @@ shift/reduce: exp TIMES exp . TIMES  can shift or reduce to
 
 To fix that problem, we must provide an order of operations through our rules like so.
 
-```
+```python
 rules = {
     'exp': [
         ('factor PLUS factor', Addition),
