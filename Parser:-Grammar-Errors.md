@@ -190,7 +190,7 @@ reduce/reduce: .  can reduce to
                list_of_letters .
 ```
 
-What this means is that when encountering an empty list, it is ambiguous whether it is an empty list of letters or an empty list of numbers. Since this should not be relevant to the parser, we solve the issue by moving the pattern for empty lists up a rule.
+What this means is that when encountering an empty list, it is ambiguous whether it is an empty list of letters or an empty list of numbers. Since this should not be relevant to the parser, we solve the issue by moving the pattern for empty lists up to the `list` rule.
 
 ```python
 rules = {
