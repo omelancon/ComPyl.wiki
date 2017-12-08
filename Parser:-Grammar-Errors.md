@@ -130,6 +130,35 @@ What the previous rules do is make sure that to reduce a `'exp'` token, in the s
 
 A reduce/reduce conflict is a more serious grammar error. It means that after seeing a sequence of token, the parser knows it must reduce, but it has multiple rules to do so at this given state. Here are some examples and ways to fix them.
 
+### A basic example
+
+Let's start with a basic example where two rules obviously reduce on the same pattern to see what happens.
+
+```python
+rules = {
+    'start': [('a', start_reducer),
+              ('b', start_reducer)],
+    'a': [
+        ('A B C', a_reducer)
+    ],
+    'b': [
+        ('A B C', b_reducer)
+    ]
+}
+
+parser = Parser(rules=rules, terminal='start')
+parser.build()
+```
+
+As expected, we get a `GrammarError` explaining that the pattern `'A B C'` can be reduced either to an `a` or to a `b`
+
+```
+Grammar errors detected | 1 reduce/reduce
+reduce/reduce: A B C .  can reduce to
+               a .
+               b .
+```
+
 # Reduction cycles
 
 Reduction cycles happen when the parser could, through one or more steps, reduce a token to itself and cause an infinite loop. This kind of error will only happen if there is a chain of one-to-one reduction of the form `A -> B -> C -> ... -> A`, thus it is easy to identify and fix.
