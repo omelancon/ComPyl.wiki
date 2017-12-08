@@ -159,6 +159,57 @@ reduce/reduce: A B C .  can reduce to
                b .
 ```
 
+### Empty lists
+
+Suppose the following grammar is used to parse a list that either contains letters or numbers and is allowed to be empty.
+
+```python
+rules = {
+    'list': [('list_of_letters', reduce_list_of_letters),
+             ('list_of_numbers', reduce_list_of_numbers)],
+    'list_of_letters': [
+        ('', lambda: []),
+        ('LETTER list_of_letters', lambda hd, tl: [hd] + tl)
+    ],
+    'list_of_numbers': [
+        ('', lambda: []),
+        ('NUMBER list_of_numbers', lambda hd, tl: [hd] + tl)
+    ]
+}
+
+parser = Parser(rules=rules, terminal='list')
+parser.build()
+```
+
+The parser informs us that the language is ambiguous.
+
+```
+Grammar errors detected | 1 reduce/reduce
+reduce/reduce: .  can reduce to
+               list_of_numbers .
+               list_of_letters .
+```
+
+What this means is that when encountering an empty list, it is ambiguous whether it is an empty list of letters or an empty list of numbers. Since this should not be relevant to the parser, we solve the issue by moving the pattern for empty lists up a rule.
+
+```
+rules = {
+    'list': [
+        ('', reduce_empty_list)
+        ('list_of_letters', reduce_list_of_letters),
+        ('list_of_numbers', reduce_list_of_numbers)
+    ],
+    'list_of_letters': [
+        ('LETTER', lambda hd: [hd]),
+        ('LETTER list_of_letters', lambda hd, tl: [hd] + tl)
+    ],
+    'list_of_numbers': [
+        ('NUMBER', lambda hd: [hd]),
+        ('NUMBER list_of_numbers', lambda hd, tl: [hd] + tl)
+    ]
+}
+```
+
 # Reduction cycles
 
 Reduction cycles happen when the parser could, through one or more steps, reduce a token to itself and cause an infinite loop. This kind of error will only happen if there is a chain of one-to-one reduction of the form `A -> B -> C -> ... -> A`, thus it is easy to identify and fix.
