@@ -192,7 +192,7 @@ reduce/reduce: .  can reduce to
 
 What this means is that when encountering an empty list, it is ambiguous whether it is an empty list of letters or an empty list of numbers. Since this should not be relevant to the parser, we solve the issue by moving the pattern for empty lists up a rule.
 
-```
+```python
 rules = {
     'list': [
         ('', reduce_empty_list)
