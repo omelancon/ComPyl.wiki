@@ -126,52 +126,9 @@ parser.build()
 
 What the previous rules do is make sure that to reduce a `'exp'` token, in the string, say `x + (y * 10)`, it must previously have passed by the step allowing the reduction comprising the `'TIMES'` token, thus giving priority to the multiplication as desired. This grammar then builds without error.
 
-### Reversed empty list
-
-Here is an attempt to build a grammar which lists its declarations.
-
-```
-rules = {
-    'declaration_list': [
-        ('declaration declaration_list', lambda dec, dec_list: [dec] + dec_list)
-    ],
-    'declaration': [
-        ('', lambda: None),
-        ('VAR EQUAL exp SEMICOLON', Declaration),
-    ]
-}
-
-parser = Parser(rules=rules, terminal='declaration_list)
-parser.build()
-```
-
-To some it will be clear that the empty rule should be in the rules `declaration_list` and not `declaration`, although if one was to miss that, the conflict message may need some explanation as it could be confusing at first.
-
-```
-Grammar errors detected | 2 shift/reduce
-shift/reduce:  . VAR  can shift or reduce to
-              declaration . VAR
-shift/reduce: declaration . VAR  can shift or reduce to
-              declaration declaration . VAR
-```
-
-It would seem nothing as been reduced, and that is in fact what is happening. The current rules allow to reduce to a `declaration` out of nothing whenever `VAR` is observed ahead. The correct rules would be the following.
-
-```
-rules = {
-    'declaration_list': [
-        ('', lambda: []),
-        ('declaration declaration_list', lambda dec, dec_list: [dec] + dec_list)
-    ],
-    'declaration': [
-        ('VAR EQUAL exp SEMICOLON', Declaration)
-    ]
-}
-```
-
 ## reduce/reduce
 
-
+A reduce/reduce conflict is a more serious grammar error. It means that after seeing a sequence of token, the parser knows it must reduce, but it has multiple rules to do so at this given state. Here are some examples and ways to fix them.
 
 # Reduction cycles
 
