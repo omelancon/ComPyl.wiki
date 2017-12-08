@@ -145,7 +145,7 @@ parser = Parser(rules=rules, terminal='declaration_list)
 parser.build()
 ```
 
-To some it will be clear that the empty rule should be in the rules `declaration_list` and not `declaration`, although if one was to miss that, the explanation needs some explanation as it could seem confusing at first.
+To some it will be clear that the empty rule should be in the rules `declaration_list` and not `declaration`, although if one was to miss that, the conflict message may need some explanation as it could be confusing at first.
 
 ```
 Grammar errors detected | 2 shift/reduce
