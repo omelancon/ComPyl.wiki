@@ -1,1 +1,0 @@
-The Lexer class is one of the two main class, with the Parser class, offered by ComPyl. Its purpose it to transform a string into a stream of Tokens.
