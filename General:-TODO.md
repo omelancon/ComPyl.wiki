@@ -4,6 +4,9 @@ ComPly is under development, this is an incomplete todo list of ideas and featur
 * Upgrade Visual module to use plotly and igraph instead of networkx, right now it is ugly.
 * Output dot file instead of png to make graph that can be zoomed in and zoomed out and navigated easily
 
+### Lexer
+* CRITICAL: Redo regexp parsing with re module, as priority of operation is messed up right now
+
 ### Parser syntax
 * Inner logic idea: ["ID", kleene(["COMMA", "ID"]), "ASSIGN", "EXP"]
 * Allow to pass rules as inner logic, but add syntax sugar by allowing string form as follows: "ID (COMMA ID)* ASSIGN EXP"
