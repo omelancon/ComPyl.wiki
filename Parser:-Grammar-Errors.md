@@ -107,7 +107,7 @@ To fix that problem, we must provide an order of operations through our rules li
 rules = {
     'exp': [
         ('factor PLUS factor', Addition),
-        ('factor', lambda x: Factor)
+        ('factor', Factor)
     ],
     'factor': [
         ('atomic TIMES atomic', Multiplication),
