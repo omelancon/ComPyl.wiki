@@ -96,7 +96,9 @@ Before building the Deterministic Finite Automaton, the lexer will calculate the
 
 One never has enough examples, so here is a set of rules using most of the above features to implement a lexer for a relatively simple language. This should of course not be used for a language as it uses some pretty bad choices patterns for the sake of the example.
 
-```
+```python
+from compyl.lexer import Lexer
+
 rules = [
     (r"for", "FOR"),
     (r"while", "WHILE"),
