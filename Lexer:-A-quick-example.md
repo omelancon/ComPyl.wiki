@@ -7,7 +7,9 @@ Let's get started with a simple example to give the user an idea of the syntax, 
 First we need to write down the rules to convert a string (code) into tokens (keywords). The rules are given as a list of tuples; the first element is the regular expression to be matched; the second is the token returned when a match is found; the third element is optional and allows to give some special instructions to the lexer, such as matching a rule non-greedily.
 
 
-```
+```python
+from compyl.lexer import Lexer
+
 rules = [
     (r"for", "FOR"),
     (r"break", "BREAK"),
@@ -48,7 +50,7 @@ Finally, ComPyl has a special way of implementing the rule for linebreaks. While
 
 Once the lexer is built with `build`, we want to feed it a string. Whoever already used a lexing tool should be familiar with the way this is done. We use `read` to feed a string to the lexer and then `lex` to return tokens until `None` is returned.
 
-```
+```python
 buffer = """
 x = 0
 
@@ -95,13 +97,13 @@ This will print the following
 
 Building a lexer can be costly time wise and space wise, thus we want to be be able to save the lexer once we built it so we can load it later. For that it suffices to use the `save` method of `Lexer`.
 
-```
+```python
 lexer.save("my_lexer.p")
 ```
 
 Loading the lexer is done as easily.
 
-```
+```python
 from compyl.lexer import Lexer
 
 loaded_lexer = Lexer.load("my_lexer.p")
