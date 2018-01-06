@@ -2,4 +2,8 @@ ComPyl is a Python3 library for lexing and parsing with advanced features, allow
 
 ## Installation
 
-For now, ComPyl is still in  development and must be clones and added manually to the Python packages.
+ComPyl is part of the PyPI.
+
+```
+sudo pip install compyl
+```
