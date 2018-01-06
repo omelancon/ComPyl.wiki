@@ -102,7 +102,7 @@ lexer.save("my_lexer.p")
 Loading the lexer is done as easily.
 
 ```
-from compyl import Lexer
+from compyl.lexer import Lexer
 
 loaded_lexer = Lexer.load("my_lexer.p")
 ```
