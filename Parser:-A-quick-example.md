@@ -2,7 +2,9 @@ By now, you probably have a working [Lexer](https://github.com/omelancon/ComPyl/
 
 For the sake of the example, let's use this simple Lexer with the following rules:
 
-```
+```python
+from compyl.lexer import Lexer
+
 rules = [
     (r"if", "IF"),
     (r"then", "THEN"),
@@ -25,7 +27,9 @@ lexer.build()
 
 We first write down the rules our parser should accept. Rules are given as a `dict` which keys are the token to which the parser will reduce our stream and values are lists of rules given as tuples. Note that contrary to a lexer, a parser attempts to reduce a stream of token to an abstract syntax tree, so we need to provide it functions to build the nodes of such a tree. A good way to do this is to define classes which elements will be our nodes and pass the constructors to the parser.
 
-```
+```python
+from compyl.parser import Parser
+
 class Code:
     def __init__(self, stats):
         self.stats = stats
@@ -74,7 +78,7 @@ If an optional token is not present in the pattern, the reducer function will be
 
 We will now link the lexer we defined earlier to the parser and test it on some code.
 
-```
+```python
 buffer = """
 x = 1
 if x then y = 1 else y = 4 end
@@ -97,14 +101,14 @@ Here, `parser.end()` indicates to the parser that we reached the end of the stre
 
 In the same way as for the Lexer object, you can save and load the Parser. For that it suffices to use the `save` method of `Parser`.
 
-```
+```python
 parser.save("my_parser.p")
 ```
 
 Then it is possible to load back the parser.
 
-```
-from ComPyl import Parser
+```python
+from compyl.parser import Parser
 
 loaded_parser = Parser.load("my_parser.p")
 ```
