@@ -11,7 +11,7 @@ The second element in a rule-as-tuple is what we call the instruction. It tells 
 
 When the lexer finds a match and the instruction is a `string`, it simply return a `Token` of `type`  set to instruction. The string entirely define how the `Token` is recognized by the later, thus the two following rules are equivalent:
 
-```
+```python
 # rules1 and rules2 behave identically
 
 rules1 = [
@@ -71,7 +71,7 @@ The optional third argument of a rule, called a tag, is a string that can take s
 
 Tells the lexer to match the pattern lazily. This means that whenever the consumed string could match the pattern of the rule, then the instruction is executed to return a token. The main use of such a tag is to create matching that can consume arbitrary amount of characters, but are interrupted by a bounding sequence, this is often the case of comments. By example, if we wanted to implement a language which multi-line comments were enclosed by "(--" and "--)", we can easily write the rule as follows:
 
-```
+```python
 rule = [
     ("\(--_*--\)", None, "non_greedy")
 ...
@@ -83,7 +83,7 @@ Without the "non_greedy" tag a string such as `"(-- some comment --) code"` woul
 ### "trigger_on_contain"
 This tag completely changes the behaviour of the rule. Instead of returning a token, the rule will instead trigger a function that acts on the `Lexer` when a pattern is encountered within another. The obvious use of such a tag would be to allow counting line break inside a multi-line pattern such as the multi-line comment showed above. This is in fact what the `set_line_rule` method of the lexer does:
 
-```
+```python
 def set_line_rule(self, line_rule):
         def line_incrementer(t, v): t.increment_line()
 
@@ -99,7 +99,7 @@ The function behaves the same way as the usual instruction function, but its ret
 
 Namely, the sub-patterns will trigger the instruction even if they intersect.
 
-```
+```python
 rule = [
     ("a+b+", "MY_TOKEN"),
     ("a+b+" , my_instruction, "trigger_on_contain")
@@ -122,7 +122,7 @@ In the case of a "non_greedy" tagged rule, it will always have priority over a n
 
 To avoid confusion, you should always write "trigger_on_contain" rules first, followed by the "non_greedy" rules and finally by the non-tagged rules. Here is an example of how you would usually want to order your rules:
 
-```
+```python
 rules = [
     ("\n", line_counter, "trigger_on_contain"),
     ("\t", tab_counter, "trigger_on_counter"),
@@ -136,13 +136,15 @@ That last example allows us to inspect the last corner case regarding rule prior
 
 We can overcome this in two ways. First if we initialize the lexer by both giving rules and the line rule, it is automatically assumed that the line rule has priority.
 
-```
+```python
 lexer = Lexer(rules=rules, line_rule="\n")
 ```
 
 Otherwise, if you want to precisely control the priority of the line rule you can use `add_rules` to add the line rule between two lists of rules.
 
-```
+```python
+from compyl.lexer import Lexer
+
 # Our rules are split in two lists
 rules1 = [ some rules ]
 rules2 = [ some more rules ]
@@ -165,7 +167,9 @@ By default, the terminal action will be triggered each time a match is found, ex
 
 Here is an example of a terminal action used to count vowels inside words.
 
-```
+```python
+from compyl.lexer import Lexer
+
 def vowel_counter(t, v):
     t.params['vowels'] += 1
 
