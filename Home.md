@@ -5,5 +5,5 @@ ComPyl is a Python3 library for lexing and parsing with advanced features, allow
 ComPyl is part of the PyPI.
 
 ```
-sudo pip install compyl
+pip install compyl
 ```
