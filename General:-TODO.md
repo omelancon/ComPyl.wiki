@@ -1,8 +1,13 @@
-ComPly is under development, this is an incomplete todo list of ideas and features to be implemented
+ComPly is only a beta, here are the features that will be implemented before v1.0
 
-### Visual Lexer
-* Upgrade Visual module to use plotly and igraph instead of networkx, right now it is ugly.
-* Output dot file instead of png to make graph that can be zoomed in and zoomed out and navigated easily
+### Features for v1.0
 
-### General
-* More exception subclass with for details
+* Support utf-8 characters, for now ComPyl only supports ascii characters
+* Drop `Dill` dependency to implement ComPyl own format to save lexing and parsing tables
+* Improve exception messages
+
+### Features after v1.0
+
+These are planned ComPyl features that will probably not be developped for the v1.0 release.
+
+* Implement a `Visual` module for rendering graph of the lexer and parser DFA's using `plotly` and `igraph`
