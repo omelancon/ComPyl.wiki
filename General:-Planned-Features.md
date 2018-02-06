@@ -3,8 +3,9 @@ ComPly is only a beta, here are the features that will be implemented before v1.
 ### Features for v1.0
 
 * Support utf-8 characters, for now ComPyl only supports ascii characters
-* Drop `Dill` dependency to implement ComPyl own format to save lexing and parsing tables
+* Drop `dill` dependency to implement ComPyl own format to save lexing and parsing tables
 * Improve exception messages
+* Class syntax for Lexer and Parser
 
 ### Features after v1.0
 
