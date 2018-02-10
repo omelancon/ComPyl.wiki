@@ -6,6 +6,7 @@ ComPly is only a beta, here are the features that will be implemented before v1.
 * Drop `dill` dependency to implement ComPyl own format to save lexing and parsing tables
 * Improve exception messages
 * Class syntax for Lexer and Parser
+* Allow all imports to be done as `from compyl import Lexer`
 
 ### Features after v1.0
 
