@@ -54,8 +54,8 @@ class Parser(compyl.Parser):
         ('stat', lambda x: x),\
         ('stat stats', lambda x, y: [x] + y)
     stat = \
-        ('IF VAR THEN stat else_block? END', IF),\
-        ('VAR EQUAL INT', DECLARATION)
+        ('IF VAR THEN stat else_block? END', If),\
+        ('VAR EQUAL INT', Declaration)
     else_block = 'ELSE stat', lambda x, y: y
 
 
