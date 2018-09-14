@@ -34,12 +34,7 @@ Notice that in the above example we used uppercases for lexer tokens, that is to
 A reducer is a function that takes the values associated to the tokens in a given `pattern` as arguments and returns a value to associate with the new token. Let's have an example with one of the rules seen above.
 
 ```python
-{
-    'statement': [
-            ('VAR EQUAL NUMBER', my_reducer)
-        ]
-    ...
-}
+statement = 'VAR EQUAL NUMBER', my_reducer
 ```
 
 Here `my_reducer` is a function that takes three arguments, the value behind the token `VAR`, the value behind `EQUAL` and the value behind `NUMBER`. It then outputs the value to associate with the token `statement` that is created by reducing. 
@@ -58,7 +53,7 @@ def reducer2(*args):
 def reducer3(var, eq, num):
     return {'var': var, 'eq': eq, 'num': num}
 
-# It would be also practical to use a lambda an declare it inline in the rules
+# It would be also practical to use a lambda and declare it inline in the rules
 lambda *args: len(args)
 ```
 
