@@ -189,21 +189,19 @@ reduce/reduce: .  can reduce to
 What this means is that when encountering an empty list, it is ambiguous whether it is an empty list of letters or an empty list of numbers. Since this should not be relevant to the parser, we solve the issue by moving the pattern for empty lists up to the `list` rule.
 
 ```python
-rules = {
-    'list': [
-        ('', reduce_empty_list)
-        ('list_of_letters', reduce_list_of_letters),
+class Parser(compyl.Parser):
+    terminal('list')
+
+    list =\
+        ('', reduce_empty_list),\
+        ('list_of_letters', reduce_list_of_letters),\
         ('list_of_numbers', reduce_list_of_numbers)
-    ],
-    'list_of_letters': [
-        ('LETTER', lambda hd: [hd]),
+    list_of_letters =\
+        ('LETTER', lambda hd: [hd]),,\
         ('LETTER list_of_letters', lambda hd, tl: [hd] + tl)
-    ],
-    'list_of_numbers': [
-        ('NUMBER', lambda hd: [hd]),
+    list_of_numbers =\
+        ('NUMBER', lambda hd: [hd]),,\
         ('NUMBER list_of_numbers', lambda hd, tl: [hd] + tl)
-    ]
-}
 ```
 
 These rules build without error.
