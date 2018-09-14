@@ -211,13 +211,14 @@ These rules build without error.
 Reduction cycles happen when the parser could, through one or more steps, reduce a token to itself and cause an infinite loop. This kind of error will only happen if there is a chain of one-to-one reduction of the form `A -> B -> C -> ... -> A`, thus it is easy to identify and fix.
 
 ```python
-rules = {
-    'A': [('B', reducerA)],
-    'B': [('C', reducerB)],
-    'C': [('A', reducerC)]
-}
-parser = Parser(rules=rules, terminal='A')
-parser.build()
+class Parser(compyl.Parser):
+    terminal('A')
+
+    C = 'A', reducerC
+    B = 'C', reducerB
+    A = 'B', reducerA
+
+parser = Parser()
 ```
 
 This will raise a `GrammarError` exception with the following message.
