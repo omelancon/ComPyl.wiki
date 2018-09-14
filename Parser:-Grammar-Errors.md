@@ -21,15 +21,16 @@ A shift/reduce conflict means that there exist a sequence of tokens after which 
 One of the most common `shift/reduce` arises when the priority of some operation is not well defined such as in the dangling else problem.
 
 ```python
-rules = {
-    'stat': [
-        ('IF stat ELSE stat', if_else_statement_reducer),
-        ('IF stat', if_statement_reducer)
-    ]
-}
+import compyl
 
-parser = Parser(rules=rules, terminal='state')
-parser.build()
+class Parser(compyl.Parser):
+    terminal('stat')
+
+    stat =\
+        ('IF stat ELSE stat', if_else_statement_reducer),\
+        ('IF stat', if_statement_reducer)
+
+parser = Parser()
 ```
 
 This will raise a `GrammarError` with the following message
