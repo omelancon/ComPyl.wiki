@@ -13,7 +13,7 @@ Additionally, any token flagged as [trigger_on_contain](https://github.com/omela
 ## Instruction
 The first optional element in a rule is what we call the instruction. It executes additional instructions when the lexer finds a match. It can be a `function` or any callable.
 
-The function must take a `LexerController` object as argument. The `LexerController` is an interface to the current state of the lexer. Its return value is ignored.
+The function must take a `LexerController` object as argument. The `LexerController` is an interface to the current state of the lexer. Its return value is stored in the `params` attribute of the created token.
 
 ### LexerController
 The argument of an instruction function is a `LexerController` object. It provides read-only access to the following values of the `Lexer`:
