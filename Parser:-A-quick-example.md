@@ -44,25 +44,22 @@ class Declaration:
         self.var = args[0]
         self.value = int(args[2])
 
-rules = {
-    'code': [
-        ('stats', Code)
-    ],
-    'stats': [
-        ('stat', lambda x: x),
-        ('stat stats', lambda x, y: [x] + y)
-    ],
-    'stat': [
-        ('IF VAR THEN stat else_block? END', IF),
-        ('VAR EQUAL INT', DECLARATION)
-    ],
-    'else_block : [
-        ('ELSE stat', lambda x, y: y)
-    ]
-}
+import compyl
 
-parser = Parser(rules=rules, terminal='code')
-parser.build()
+class Parser(compyl.Parser):
+    terminal('code')
+    
+    code = 'stats', Code,
+    stats = \
+        ('stat', lambda x: x),\
+        ('stat stats', lambda x, y: [x] + y)
+    stat = \
+        ('IF VAR THEN stat else_block? END', IF),\
+        ('VAR EQUAL INT', DECLARATION)
+    else_block = 'ELSE stat', lambda x, y: y
+
+
+parser = Parser()
 ```
 
 Hopefully this grammar contains no error and the Parser object is now ready to parse.
