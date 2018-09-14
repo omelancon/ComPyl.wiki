@@ -1,45 +1,16 @@
-Building the lexer revolves mostly around writing down its rules. Once this is done, the lexer can be built and used to tokenize a string.
+A lexer is created by defining a class of rules. The lexer object which will be used for lexing is then instantiated from this class.
 
-# Pattern rules
+# Rules
 
-The rules are passed to the lexer as a list of tuples `(pattern, instruction, [tag])`. In this section we will examine the `instruction` and `tag` arguments, the `pattern` are regular expression which are discussed in [another section](https://github.com/omelancon/ComPyl/wiki/Lexer:-Regular-Expressions), but have a relatively straightforward syntax.
+Rules are defines as class attributes of the form `TOKEN = pattern[, instruction][, tag]`. In this section we will examine the `instruction` and `tag` arguments, the `pattern` are regular expression which are discussed in [another section](https://github.com/omelancon/ComPyl/wiki/Lexer:-Regular-Expressions), but have a relatively straightforward syntax.
 
 ## Instruction
-The second element in a rule-as-tuple is what we call the instruction. It tells the lexer what to do when the lexer finds a match. It can be of three types, `string`, `None` or `function`.
+The first optional element in a rule is what we call the instruction. It executes additional instructions when the lexer finds a match. It can be a `function` or any callable.
 
-### Instruction as string
-
-When the lexer finds a match and the instruction is a `string`, it simply return a `Token` of `type`  set to instruction. The string entirely define how the `Token` is recognized by the later, thus the two following rules are equivalent:
-
-```python
-# rules1 and rules2 behave identically
-
-rules1 = [
-    ("foo", "ID"),
-    ("bar", "ID")
-]
-
-rules2 = [
-    ("(foo)|(bar)", "ID")
-]
-```
-
-In general, we recommend using only capital letters and underscores for instructions, as a convention. In particular, avoid using spaces, tabs or linebreaks as they will probably be forbidden later on.
-
-### Instruction as None
-When the instruction is `None`, the lexer will ignore the matched string. This means it will accept it as part of the language, but will simply continue tokenizing the string without returning a token.
-
-### Instruction as function
-When the instruction is a function, its return value is taken as token type, thus it can be either a `string` or `None` which then behave as described above. Although, it allows to execute some code to act on the `Lexer` before returning the token type.
-
-Optionally, a second value can be returned. This value is directly stored in the `Token` as attribute `params` and can take any value even if `dict` is the natural choice to store parameters. This feature is intended to allow giving sub-types to the `Token` or counting anything else than the line number (by example, indentation level). Do not store the matched string or the line number in `params` as they are respectively accessible as `value` and `lineno`.
-
-The function should not be used to compute the token type to be returned, to return two different values, use two different rules, this is way more efficient.
-
-The function must take two arguments, a `LexerController` object and the matched string. The `LexerController` is a intermediate that gives a certain access to the lexer. See below for more details.
+The function must take a `LexerController` object as argument. The `LexerController` is an interface to the current state of the lexer. Its return value is ignored.
 
 ### LexerController
-The first argument of an instruction as function is a LexerController object. It provides read-only access to the following values of the `Lexer`:
+The argument of an instruction function is a `LexerController` object. It provides read-only access to the following values of the `Lexer`:
 
 **init_lineno**: the line number of the starting character of the matched string.
  
@@ -65,97 +36,73 @@ Finally, the `LexerController` has a **params** attribute of type `dict`. It can
 
 
 ## Tags
-The optional third argument of a rule, called a tag, is a string that can take specific values recognized by the lexer to change the behaviour of the rule. The allowed tags are the following.
+The second optional argument of a rule, called a tag, is a string that can take specific values recognized by the lexer to change the behaviour of the rule. The allowed tags are the following.
 
 ### "non_greedy"
 
 Tells the lexer to match the pattern lazily. This means that whenever the consumed string could match the pattern of the rule, then the instruction is executed to return a token. The main use of such a tag is to create matching that can consume arbitrary amount of characters, but are interrupted by a bounding sequence, this is often the case of comments. By example, if we wanted to implement a language which multi-line comments were enclosed by "(--" and "--)", we can easily write the rule as follows:
 
 ```python
-rule = [
-    ("\(--_*--\)", None, "non_greedy")
-...
-]
+class Lexer(compyl.Lexer):
+    ...
+    _ = r'\(--_*--\)', 'non_greedy'
 ```
 
-Without the "non_greedy" tag a string such as `"(-- some comment --) code"` would be entirely consumed an return a syntax error. With the "non_greedy" tag, the lexer immediately returns on the ")".
+Without the 'non_greedy' tag a string such as `'(-- some comment --) code'` would be entirely consumed an return a syntax error. With the 'non_greedy' tag, the lexer immediately returns on the ')'.
 
-### "trigger_on_contain"
-This tag completely changes the behaviour of the rule. Instead of returning a token, the rule will instead trigger a function that acts on the `Lexer` when a pattern is encountered within another. The obvious use of such a tag would be to allow counting line break inside a multi-line pattern such as the multi-line comment showed above. This is in fact what the `set_line_rule` method of the lexer does:
+### 'trigger_on_contain'
+This tag completely changes the behaviour of the rule. Instead of returning a token, the rule will instead trigger a function that acts on the `Lexer` when a pattern is encountered within another. The obvious use of such a tag would be to allow counting line break inside a multi-line pattern such as the multi-line comment showed above. This is in fact what the `line_rule` method of the `compyl.Lexer` does:
 
 ```python
-def set_line_rule(self, line_rule):
-        def line_incrementer(t, v): t.increment_line()
+def line_incrementer(t): t.increment_line()
 
-        self.add_rules([
-            (line_rule, None),
-            (line_rule, line_incrementer, "trigger_on_contain")
-        ])
+class Lexer(compyl.Lexer):
+    _ = r'\n' # accepts and ignores linebreaks
+    _ = r'\n', line_incrementer, 'trigger_on_contain' # trigger then line_incrementer on linebreaks
 ```
 
-The function behaves the same way as the usual instruction function, but its return value is ignored and so it should not return.
+The above is equivalent to...
 
-***Caveats***: while the "trigger_on_contain" may seem quite powerful, the lexer is using a Deterministic Finite Automata to tokenize the string and so the behaviour has its limits.
+```python
+class Lexer(compyl.Lexer):
+    line_rule('\n')
+```
+
+***Caveats***: while the 'trigger_on_contain' may seem quite powerful, the lexer is using a Deterministic Finite Automata to tokenize the string and so the behaviour has its limits.
 
 Namely, the sub-patterns will trigger the instruction even if they intersect.
 
 ```python
-rule = [
-    ("a+b+", "MY_TOKEN"),
-    ("a+b+" , my_instruction, "trigger_on_contain")
-]
+class Lexer(compyl.Lexer):
+    MY_TOKEN = r'a+b+'
+    _ = r'a+b+', my_instruction, 'trigger_on_contain'
+
+lexer = Lexer()
 
 buffer = "aabbb
 ```
 
-In the above example, only one token "MY_TOKEN" will be returned, but `my_instruction` will be triggered three times, when encountering "aab", "aabb" and "aabbb". Although, it can only trigger once by character and so it will not trigger twice on the first "b" even tough it encountered "aab" and "ab". That being said, two different instructions can be triggered on the same character with "trigger_on_contain".
+In the above example, only one token "MY_TOKEN" will be returned, but `my_instruction` will be triggered three times, when encountering "aab", "aabb" and "aabbb". Although, it can only trigger once by character and so it will not trigger twice on the first "b" even tough it encountered "aab" and "ab". That being said, two different instructions can be triggered on the same character with 'trigger_on_contain'.
 
-The conclusion is that "trigger_on_contain" should be used carefully, but is safe when using short patterns not using repetition operators.
+The conclusion is that 'trigger_on_contain' should be used carefully, but is safe when using short patterns not using repetition operators.
 
 ## Rules priority
 
-Whenever two non-tagged rules conflict, the rule given first has priority. By given first, we mean it was earlier on the list of rules. If for some reason two rules were given on separate calls of `Lexer.add_rules`, then the first given rule has priority.
+Whenever two non-tagged rules conflict, the rule given first has priority. By given first, we mean its attribute was provided first in the class body.
 
-This is true for non-tagged rules, but tagged rules cannot follow priority the same way because "trigger_on_contain" cannot conflict, as multiple different instructions can be called on a same position.
+This is true for non-tagged rules, but tagged rules cannot follow priority the same way because 'trigger_on_contain' cannot conflict, as multiple different instructions can be called on a same position.
 
-In the case of a "non_greedy" tagged rule, it will always have priority over a non-tagged rule. Although, relative to other tagged rules, it is triggered in the order the rules were given. In particular, since the "non_greedy" tag makes the lexer return, it can overshadow a "trigger_on_contain" tagged rule.
+In the case of a 'non_greedy' tagged rule, it will always have priority over a non-tagged rule. Although, relative to other tagged rules, it is triggered in the order the rules were given. In particular, since the 'non_greedy' tag makes the lexer return, it can overshadow a 'trigger_on_contain' tagged rule.
 
 To avoid confusion, you should always write "trigger_on_contain" rules first, followed by the "non_greedy" rules and finally by the non-tagged rules. Here is an example of how you would usually want to order your rules:
 
 ```python
-rules = [
-    ("\n", line_counter, "trigger_on_contain"),
-    ("\t", tab_counter, "trigger_on_counter"),
-    ("#_*\n, None, "non_greedy"),
-    ("foo", "FOO"),
-    ("bar", "BAR")
-]
-```
-
-That last example allows us to inspect the last corner case regarding rule priority. Notice that if you initialize the lexer with these rules and then set a line rule, the line rule will have been given after the comment "non_greedy" and so any "\n" at the end of a comment line will be omitted by the line rule, recall that `set_line_rule` uses a "trigger_on_contain" tagged rule.
-
-We can overcome this in two ways. First if we initialize the lexer by both giving rules and the line rule, it is automatically assumed that the line rule has priority.
-
-```python
-lexer = Lexer(rules=rules, line_rule="\n")
-```
-
-Otherwise, if you want to precisely control the priority of the line rule you can use `add_rules` to add the line rule between two lists of rules.
-
-```python
-from compyl.lexer import Lexer
-
-# Our rules are split in two lists
-rules1 = [ some rules ]
-rules2 = [ some more rules ]
-
-# Initialize an empty lexer
-lexer = Lexer()
-
-# Add the line rule between rules1 and rules2
-lexer.add_rules(rules1)
-lexer.set_line_rule("\n")
-lexer.add_rules(rules2)
+class Lexer(compyl.Lexer):
+    _ = r'\n', line_counter, 'trigger_on_contain'
+    _ = r'\t', tab_counter, 'trigger_on_contain'
+    _ = r'#_*\n', 'non_greedy'
+    FOO = r'foo'
+    BAR = r'bar'
 ```
 
 # Terminal action
