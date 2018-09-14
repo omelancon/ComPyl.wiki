@@ -97,28 +97,26 @@ Before building the Deterministic Finite Automaton, the lexer will calculate the
 One never has enough examples, so here is a set of rules using most of the above features to implement a lexer for a relatively simple language. This should of course not be used for a language as it uses some pretty bad choices patterns for the sake of the example.
 
 ```python
-from compyl.lexer import Lexer
+import compyl
 
-rules = [
-    (r"for", "FOR"),
-    (r"while", "WHILE"),
-    (r"if", "IF"),
-    (r"[a-zA-Z_]\w*" "ID"), # This regexp corresponds to what python's allowed variable names
-    (r"0|(-?[1-9][0-9]*)", "NUM"), # Here we decided the minus sign to be part of integers
-    (r"\x2b", "PLUS"), # Alternate way to escape the + operator
-    (r"=|(<-)", "ASSIGN"), # If we want to allow = or <- to assign to variables
-    (r"={2}", "EQ),
-    (r":", "COLON"),
-    (r";", "SEMICOLON"),
-    (r"\s+", None), # Ignores any white space character
-    (r"\(--_*--\)", None, "non_greedy"), # A multi-line comment, we use "non_greedy" so that _* does not consume the "-))"
-    (r"#.*", None), # Pattern for pythonic comments, will match until the end of the line
-]
+class Lexer(compyl.Lexer):
+    line_rule(r'\n+')
+    
+    FOR = r'for'
+    WHILE = r'while'
+    IF = r'if'
+    ID = r'[a-zA-Z]\w*' # This regexp corresponds to what python's allowed variable names
+    NUM = r'0|(-?[1-9][0-9]*)' # Here we decided the minus sign to be part of integers
+    PLUS = r'\x2b' # Alternate way to escape the + operator
+    ASSIGN = r'=|(<-)' # If we want to allow = or <- to assign to variables
+    EQ = r'={2}'
+    COLON = r':'
+    SEMICOLON = r';'
+    
+    _ = r'\s+' # Ignore any whitespace character
+    _ = r'\(--_*--\)', 'non_greedy' # A multi-line comment, we use "non_greedy" so that _* does not consume the "-))"
+    _ = r'#.*' # Pattern for pythonic comments, will match until the end of the line
 
-# Note that even tough the rules already ignore all white spaces, adding the line_rule will correctly increment lineno
-lexer = Lexer(rules=rules, line_rule="\n+")
-
-lexer.build()
+lexer = Lexer()
 lexer.save()
-
 ```
