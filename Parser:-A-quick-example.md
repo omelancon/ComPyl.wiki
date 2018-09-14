@@ -3,22 +3,21 @@ By now, you probably have a working [Lexer](https://github.com/omelancon/ComPyl/
 For the sake of the example, let's use this simple Lexer with the following rules:
 
 ```python
-from compyl.lexer import Lexer
+import compyl
 
-rules = [
-    (r"if", "IF"),
-    (r"then", "THEN"),
-    (r"else", "ELSE"),
-    (r"end", "END"),
-    (r"=", "EQUAL"),
-    (r"[0-9]+", "INT"),
-    (r"[a-zA-Z]+", "VAR"),
-    (r" ", None)
-]
+class Lexer(compyl.Lexer):
+    line_rule('\n')
 
-lexer = Lexer(rules=rules)
-lexer.set_line_rule("\n")
-lexer.build()
+    IF = r'if'
+    THEN = r'then'
+    ELSE = r'else'
+    END = r'end'
+    EQUAL = r'='
+    INT = r'[0-9]+'
+    VAR = r'[a-zA-Z]+'
+    _ = ' '
+
+lexer = Lexer()
 ```
 
 ## Parser
