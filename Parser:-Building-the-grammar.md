@@ -1,8 +1,8 @@
-A Parser is defined by a set of reduction rules and a terminal token (or more). Once you know how to write down your rules, your parser is ready to parse, provided your grammar has no [conflicts](https://github.com/omelancon/ComPyl/wiki/Parser:-Grammar-Errors).
+Similarly to a Lexer, a Parser is defined by writing a class inheriting from `compyl.Parser` where attributes are token names and values are reduction rules. Once you know how to write down your rules, your parser is ready to parse, provided your grammar has no [conflicts](https://github.com/omelancon/ComPyl/wiki/Parser:-Grammar-Errors).
 
 # Rules
 
-Rules must be passed to the parser as a `dict` with keys being the token to which patterns are reduced and values are a list of tuples. These tuples take the shape `(pattern, reducer)`. An example of rules under the correct format would look like this.
+Reduction rules must be passed to the parser as a `list` of tuples of the form `(pattern, reducer)`. An example of rules under the correct format would look like this. A `pattern` is a string defining a sequence of token types to be reduced and a `reducer` is a callable returning a reduced value from the tokens.
 
 ```python
 import compyl
@@ -116,7 +116,7 @@ class Parser(compyl.Parser):
 parser = Parser()
 ```
 
-Although it is also possible to provide multiple terminal token through a list
+Although it is also possible to provide multiple terminal tokens.
 
 ```python
 import compyl
