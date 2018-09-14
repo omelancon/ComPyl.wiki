@@ -57,8 +57,11 @@ This tag completely changes the behaviour of the rule. Instead of returning a to
 def line_incrementer(t): t.increment_line()
 
 class Lexer(compyl.Lexer):
-    _ = r'\n' # accepts and ignores linebreaks
-    _ = r'\n', line_incrementer, 'trigger_on_contain' # trigger then line_incrementer on linebreaks
+    # accepts and ignores linebreaks
+    _ = r'\n'
+
+    # trigger then line_incrementer on linebreaks
+    _ = r'\n', line_incrementer, 'trigger_on_contain'
 ```
 
 The above is equivalent to...
