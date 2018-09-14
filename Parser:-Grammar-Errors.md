@@ -67,18 +67,17 @@ This grammar will be built without conflicts.
 Another common `shift/reduce` is caused by not defining an order of operations when parsing arithmetic.
 
 ```python
-rules = {
-    'exp': [
-        ('exp PLUS exp', PlusReducer),
-        ('exp TIMES exp', TimesReducer),
-        ('LEFT_PAR exp RIGHT_PAR', ParenthesesReducer),
-        ('NUMBER', Number),
-        ('VARIABLE', Variable)
-    ]
-}
+class Parser(compyl.Parser):
+    terminal('exp')
 
-parser=Parser(rules=rules, terminal='exp')
-parser.build()
+    exp =\
+        ('exp PLUS exp', PlusReducer),\
+        ('exp TIMES exp', TimesReducer),\
+        ('LEFT_PAR exp RIGHT_PAR', ParenthesesReducer),\
+        ('NUMBER', Number),\
+        ('VARIABLE', Variable)
+
+parser=Parser()
 ```
 
 In this example, the string `x + y * 10` is syntactically correct, but it is ambiguous whether we meant `x + (y * 10)` of `(x + y) * 10` as rules allow to reduce to both of these. That is why we receive multiple errors regarding `shift/reduce` conflicts.
