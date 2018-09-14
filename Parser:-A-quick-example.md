@@ -34,7 +34,7 @@ class Code:
         self.stats = stats
 
 class If:
-    def __init__(self, *args)
+    def __init__(self, *args):
         self.cond = args[1]
         self.if_stat = args[3]
         self.else_stat = args[4]
