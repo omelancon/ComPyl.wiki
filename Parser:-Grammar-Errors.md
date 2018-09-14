@@ -161,23 +161,20 @@ reduce/reduce: A B C .  can reduce to
 Suppose the following grammar is used to parse a list that either contains letters or numbers and is allowed to be empty.
 
 ```python
-rules = {
-    'list': [
-        ('list_of_letters', reduce_list_of_letters),
-        ('list_of_numbers', reduce_list_of_numbers)
-    ],
-    'list_of_letters': [
-        ('', lambda: []),
-        ('LETTER list_of_letters', lambda hd, tl: [hd] + tl)
-    ],
-    'list_of_numbers': [
-        ('', lambda: []),
-        ('NUMBER list_of_numbers', lambda hd, tl: [hd] + tl)
-    ]
-}
+class Parser(compyl.Parser):
+    terminal('list')
 
-parser = Parser(rules=rules, terminal='list')
-parser.build()
+    list_of_letters =\
+        ('', lambda: []),,\
+        ('LETTER list_of_letters', lambda hd, tl: [hd] + tl)
+    list_of_numbers =\
+        ('', lambda: []),,\
+        ('NUMBER list_of_numbers', lambda hd, tl: [hd] + tl)
+    list =\
+        ('list_of_letters', reduce_list_of_letters),\
+        ('list_of_numbers', reduce_list_of_numbers)
+
+parser = Parser()
 ```
 
 The parser informs us that the language is ambiguous.
