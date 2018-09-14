@@ -117,7 +117,7 @@ class Lexer(compyl.Lexer):
 ```
 
 # Terminal action
-A terminal action is a different kind of rule as it is not linked to a pattern to match. Instead a terminal action is a function called each time a token is returned, to act on the state of the lexer. It can either be set using `Lexer.add_terminal_actions` or at initialization with the `terminal_actions` keyword argument. In both case a list of functions is expected, these are executed in order.
+A terminal action is a different kind of rule as it is not linked to a pattern to match. Instead a terminal action is a function called each time a token is returned, to act on the state of the lexer. It can be set using the `terminal_actions` function of `compyl.Lexer`. Arguments of `terminal_actions` must be callables or a `tuple` of the form `(terminal_action, tag)`.
 
 A terminal action is a function that takes a `LexerController` as argument and has no return value. Its main use is to reset the state of the lexer after every match, in particular if you want to keep a count of certain patterns inside matched strings.
 
@@ -128,34 +128,28 @@ Here is an example of a terminal action used to count vowels inside words.
 ```python
 from compyl.lexer import Lexer
 
-def vowel_counter(t, v):
+def vowel_counter(t):
     t.params['vowels'] += 1
 
 def reset_lexer_params(t):
     t.params['vowels'] = 0
 
-def WORD(t, v):
-    return "WORD", {'vowels': t.params['vowels']}
+def store_vowels(t):
+    return {'vowels': t.params['vowels']}
 
-rules = [
-    (r"[aeiouy]", vowel_counter, "trigger_on_contain"),
-    (r"[a-z]+", WORD),
-    (r"/--_*--/", "COMMENT", "non_greedy"),
-    (r" ", None)
-]
+class VowelLexer(Lexer):
+    line_rule('\n')
+    params({'vowels': 0})
+    terminal_actions(
+        # The 'always' tag is optional as it is the default value
+        (reset_lexer_params, 'always')
+    )
 
-terminal_actions = [
-    # We use the "always" tag for clarity, it is not necessary as this is the default
-    (reset_lexer_params, "always")
-]
+    _ = r'[aeiouy]', vowel_counter, 'trigger_on_contain'
+    WORD = r'[a-z]+', store_vowels
+    COMMENT = r'/--_*--/', 'non_greedy'
+    _ = ' '
 
-lexer = Lexer(
-    rules=rules,
-    line_rule="\n",
-    terminal_actions=terminal_actions,
-    params={'vowels': 0}
-)
-
-lexer.build()
+lexer = VowelLexer()
 ```
-This lexer will match any word composed of lower case letters and the returned token will have information about the number of vowels in the word. The terminal action not only reset the number of vowels seen after words, but also after comments. This is especially useful when a large number of rules are given and writing a function instruction to reset `Lexer.params` for each would be long and not very elegant.
+This lexer will match any word composed of lower case letters and the returned token will have information about the number of vowels in the word stored in its `params` attribute. The terminal action not only reset the number of vowels seen after words, but also after comments. This is especially useful when a large number of rules are given and writing a function instruction to reset `Lexer.params` for each would be long and not very elegant.
