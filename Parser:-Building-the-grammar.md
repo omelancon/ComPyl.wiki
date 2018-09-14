@@ -107,13 +107,23 @@ class Parser(compyl.Parser):
 To define a grammar, at least one terminal token must also be provided with the rules. A string is accepted in a grammar only if after being fully reduced it yields a terminal token. A terminal token is provided like so
 
 ```python
-parser = Parser(rules=my_rules, terminal='start')
-parser.build()
+import compyl
+
+class Parser(compyl.Parser):
+    terminal('start')
+    ...
+
+parser = Parser()
 ```
 
 Although it is also possible to provide multiple terminal token through a list
 
 ```python
-parser = Parser(rules=my_rules, terminal=['start', 'statements'])
-parser.build()
+import compyl
+
+class Parser(compyl.Parser):
+    terminal('start', 'other_start')
+    ...
+
+parser = Parser()
 ```
