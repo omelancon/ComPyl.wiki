@@ -48,15 +48,16 @@ There are different language design choices that can solve the issue. One would 
 Another commonly used choice is to add a closing token to the if-else statement
 
 ```python
-rules = {
-    'stat': [
-        ('IF stat ELSE stat SEMICOLON', if_else_statement_reducer),
-        ('IF stat SEMICOLON', if_statement_reducer)
-    ]
-}
+import compyl
 
-parser = Parser(rules=rules, terminal='state')
-parser.build()
+class Parser(compyl.Parser):
+    terminal('stat')
+
+    stat =\
+        ('IF stat ELSE stat SEMICOLON', if_else_statement_reducer),\
+        ('IF stat SEMICOLON', if_statement_reducer)
+
+parser = Parser()
 ```
 
 This grammar will be built without conflicts.
