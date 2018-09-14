@@ -95,11 +95,8 @@ class IfStatement:
         self.cond = cond
         self.if_stat = if_stat
 
-rules = {
-    'if_statement': [
-        ('IF cond THEN stat END', IfStatement)
-    ]
-}
+class Parser(compyl.Parser):
+    if_statement = 'IF cond THEN stat END', IfStatement
 ```
 
 ## Terminal token
