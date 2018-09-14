@@ -38,7 +38,7 @@ Finally, the `LexerController` has a **params** attribute of type `dict`. It can
 ## Tags
 The second optional argument of a rule, called a tag, is a string that can take specific values recognized by the lexer to change the behaviour of the rule. The allowed tags are the following.
 
-### "non_greedy"
+### 'non_greedy'
 
 Tells the lexer to match the pattern lazily. This means that whenever the consumed string could match the pattern of the rule, then the instruction is executed to return a token. The main use of such a tag is to create matching that can consume arbitrary amount of characters, but are interrupted by a bounding sequence, this is often the case of comments. By example, if we wanted to implement a language which multi-line comments were enclosed by "(--" and "--)", we can easily write the rule as follows:
 
@@ -70,6 +70,8 @@ The above is equivalent to...
 class Lexer(compyl.Lexer):
     line_rule('\n')
 ```
+
+Since the 'trigger_on_contain' is meant to execute some instructions, its associated token name is simply ignored. Thus is it good practice to set it to `_`.
 
 ***Caveats***: while the 'trigger_on_contain' may seem quite powerful, the lexer is using a Deterministic Finite Automata to tokenize the string and so the behaviour has its limits.
 
