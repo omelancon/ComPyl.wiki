@@ -98,10 +98,7 @@ class IfStatement:
         self.if_stat = if_stat
 
 class Parser(compyl.Parser):
-    terminal(...)
-
     ...
-
     if_statement = 'IF cond THEN stat END', IfStatement
 ```
 
