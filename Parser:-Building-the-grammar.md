@@ -8,6 +8,8 @@ Rules must be passed to the parser as a `dict` with keys being the token to whic
 import compyl
 
 class Parser(compyl.Parser):
+    terminal('start')
+
     imp = 'IMPORT PATH', lambda _, path: path
     start = 'imports? statements', my_reducer
     statement =\
@@ -96,6 +98,10 @@ class IfStatement:
         self.if_stat = if_stat
 
 class Parser(compyl.Parser):
+    terminal(...)
+
+    ...
+
     if_statement = 'IF cond THEN stat END', IfStatement
 ```
 
