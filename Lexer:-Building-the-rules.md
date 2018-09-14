@@ -4,6 +4,12 @@ A lexer is created by defining a class of rules. The lexer object which will be 
 
 Rules are defines as class attributes of the form `TOKEN = pattern[, instruction][, tag]`. In this section we will examine the `instruction` and `tag` arguments, the `pattern` are regular expression which are discussed in [another section](https://github.com/omelancon/ComPyl/wiki/Lexer:-Regular-Expressions), but have a relatively straightforward syntax.
 
+## Token
+
+Tokens' format directly follow Python's identifier syntax as they are class attributes. The only special case is for a sequence of underscores such as `_` which is interpreted as accepted but ignored patterns.
+
+Additionally, any token flagged as [trigger_on_contain](https://github.com/omelancon/ComPyl/wiki/Lexer:-Building-the-rules#trigger_on_contain). Thus, it is good practice to use `_` in that case.
+
 ## Instruction
 The first optional element in a rule is what we call the instruction. It executes additional instructions when the lexer finds a match. It can be a `function` or any callable.
 
