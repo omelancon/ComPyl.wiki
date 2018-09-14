@@ -5,38 +5,20 @@ A Parser is defined by a set of reduction rules and a terminal token (or more). 
 Rules must be passed to the parser as a `dict` with keys being the token to which patterns are reduced and values are a list of tuples. These tuples take the shape `(pattern, reducer)`. An example of rules under the correct format would look like this.
 
 ```python
-{
-    'start': [
-        ('imports? statements', my_reducer),
-    ],
-    'imports': [
-        ('import imports', lambda i, ix: [i] + [ix]),
-        ('import', lambda i: i)
-    ]
-    'import': [
-        ('IMPORT PATH', lambda _, path: path)
-    ],
-    'statements': [
-        ('statement statements', lambda s, sx: [s] + [sx]),
-        ('statement', lambda s: s)
-    ]
-    'statement': [
-        ('VAR EQUAL NUMBER', my_declaration_reducer)
+import compyl
+
+class Parser(compyl.Parser):
+    imp = 'IMPORT PATH', lambda _, path: path
+    start = 'imports? statements', my_reducer
+    statement =\
+        ('VAR EQUAL NUMBER', my_declaration_reducer),\
         ('PRINT VAR', my_print_reducer)
-    ]
-}
-```
-
-Or in general:
-
-```python
-{
-    [token name]: [
-        ([pattern], [reducer]),
-        ...
-    ],
-    ...
-}
+    statements =\
+        ('statement statements', lambda s, sx: [s] + [sx]),\
+        ('statement', lambda s: s)
+    imports =\
+        ('imp imports', lambda i, ix: [i] + [ix]),\
+        ('imp', lambda i: i)
 ```
 
 ## Pattern
