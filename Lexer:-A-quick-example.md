@@ -4,7 +4,7 @@ Let's get started with a simple example to give the user an idea of the syntax, 
 
 ### Creating the lexer
 
-A lexer is created by inheriting from `compyl.lexer.Lexer` and defining a set of rules. Attributes of the class define the rules to break a string into tokens. Attribute names are used as token names. Rules are then provided as regular expressions. Optionally, a flag can be added to give some special instructions to the lexer, such as matching a rule non-greedily.
+A lexer is created by inheriting from `compyl.lexer.Lexer` and defining a set of rules. Attributes of the class define the rules to break a string into tokens. Attribute names are used as token names. Rules are then provided as regular expressions. Some optional arguments can also be associated to a rule, this will [be discussed in later sections](https://github.com/omelancon/ComPyl/wiki/Lexer:-Building-the-rules).
 
 A lexer is an instance of the class defined this way.
 
@@ -41,7 +41,7 @@ That's it! We created our lexer, it is ready to tokenize strings. But before act
 
 If everything in the above example seemed crystal clear to you, go ahead to using the lexer already!
 
-First, you might have noticed that the two last rules are given the special name `_`. This is the way the lexer is informed that while you want to accept these pattern, they should be ignored and not return anything. Here we use them for skipping spaces and comments. In addition to a `str`, the second argument can be a `function`, [see later sections](https://github.com/omelancon/ComPyl/wiki/Lexer:-Building-the-rules) for more details.
+First, you might have noticed that the two last rules are given the special name `_`. This is the way the lexer is informed that while you want to accept these pattern, they should be ignored and not return anything. Here we use them for skipping spaces and comments. In addition to a `str`, a `function` can be provided as extra argument, [see later sections](https://github.com/omelancon/ComPyl/wiki/Lexer:-Building-the-rules) for more details.
 
 Second, speaking of comments, the last instruction has been given the `non_greedy` tag as second argument. This tells the lexer that this rule should return at the first possible match. Otherwise the `_*` would consume even the `--/` that we want to use as the end of our comments.
 
