@@ -67,6 +67,8 @@ This grammar will be built without conflicts.
 Another common `shift/reduce` is caused by not defining an order of operations when parsing arithmetic.
 
 ```python
+import compyl
+
 class Parser(compyl.Parser):
     terminal('exp')
 
@@ -105,24 +107,21 @@ shift/reduce: exp TIMES exp . TIMES  can shift or reduce to
 To fix that problem, we must provide an order of operations through our rules like so.
 
 ```python
-rules = {
-    'exp': [
-        ('factor PLUS factor', Addition),
-        ('factor', Factor)
-    ],
-    'factor': [
-        ('atomic TIMES atomic', Multiplication),
-        ('atomic', Atomic)
-    ],
-    'atomic':[
-        ('NUMBER', Number),
-        ('VARIABLE', Variable),
-        ('LEFT_PAR exp RIGHT_PAR', lambda _, e, __: e)
-    ]
-}
+class Parser(compyl.Parser):
+    terminal('exp')
 
-parser=Parser(rules=rules, terminal='exp')
-parser.build()
+    exp =\
+        ('factor PLUS factor', Addition),\
+        ('factor', Factor)
+    factor =\
+        ('atomic TIMES atomic', Multiplication),\
+        ('atomic', Atomic)
+    atomic =\
+        ('NUMBER', Number),\
+        ('VARIABLE', Variable),\
+        ('LEFT_PAR exp RIGHT_PAR', lambda _, e, __: e)
+
+parser = Parser()
 ```
 
 What the previous rules do is make sure that to reduce a `'exp'` token, in the string, say `x + (y * 10)`, it must previously have passed by the step allowing the reduction comprising the `'TIMES'` token, thus giving priority to the multiplication as desired. This grammar then builds without error.
