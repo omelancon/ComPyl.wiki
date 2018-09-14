@@ -135,19 +135,16 @@ A reduce/reduce conflict is a more serious grammar error. It means that after se
 Let's start with a basic example where two rules obviously reduce on the same pattern to see what happens.
 
 ```python
-rules = {
-    'start': [('a', start_reducer),
-              ('b', start_reducer)],
-    'a': [
-        ('A B C', a_reducer)
-    ],
-    'b': [
-        ('A B C', b_reducer)
-    ]
-}
+class Parser(compyl.Parser):
+    terminal('start')
 
-parser = Parser(rules=rules, terminal='start')
-parser.build()
+    a = 'A B C', a_reducer
+    start =\
+        ('a', start_reducer),\
+        ('b', start_reducer)
+    b = 'A B C', b_reducer
+
+parser = Parser()
 ```
 
 As expected, we get a `GrammarError` explaining that the pattern `'A B C'` can be reduced either to an `a` or to a `b`
