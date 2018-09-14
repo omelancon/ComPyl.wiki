@@ -42,7 +42,7 @@ class If:
 class Declaration:
     def __init__(self, *args):
         self.var = args[0]
-        self.value = int(args[2])
+        self.value = args[2]
 
 import compyl
 
@@ -51,7 +51,7 @@ class Parser(compyl.Parser):
     
     code = 'stats', Code,
     stats = \
-        ('stat', lambda x: x),\
+        ('stat', lambda x: [x]),\
         ('stat stats', lambda x, y: [x] + y)
     stat = \
         ('IF VAR THEN stat else_block? END', If),\
