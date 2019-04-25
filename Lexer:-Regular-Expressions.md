@@ -90,7 +90,7 @@ A Deterministic Finite Automaton, what is used by ComPyl for lexing, cannot impl
 
 Each regular expression has a minimal and a maximal length, which can be unbounded. By example `abc?` length can range from 2 to 3 while `x+` can take any length above 1.
 
-Before building the Deterministic Finite Automaton, the lexer will calculate the minimal length and raise an exception if the minimal length of a rule's pattern is 0. That means as regexp cannot be composed only of the `?` and `*` operators, otherwise it could match the empty string which is explicitly forbidden.
+Before building the Deterministic Finite Automaton, the lexer will calculate the minimal length and raise an exception if the minimal length of a rule's pattern is 0. That means a regexp cannot be composed only of the `?` and `*` operators, otherwise it could match the empty string which is explicitly forbidden.
 
 # Example
 
