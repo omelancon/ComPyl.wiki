@@ -24,7 +24,7 @@ lexer = Lexer()
 
 ### Creating the parser
 
-We first write down the rules our parser should accept. Rules are given as a `dict` which keys are the token to which the parser will reduce our stream and values are lists of rules given as tuples. Note that contrary to a lexer, a parser attempts to reduce a stream of token to an abstract syntax tree, so we need to provide it functions to build the nodes of such a tree. A good way to do this is to define classes which elements will be our nodes and pass the constructors to the parser.
+We first write down the rules our parser should accept. Rules are given in a way similar to the rules of a Lexer, by inheriting for `compyl.Parsee`. Attributes are the token to which the parser will reduce our stream of tokens and their values are lists of rules given as tuples. Note that contrary to a lexer, a parser attempts to reduce a stream of token to an abstract syntax tree, so we need to provide it functions to build the nodes of such a tree. A good way to do this is to define classes which elements will be our nodes and pass the constructors to the parser.
 
 ```python
 import compyl
