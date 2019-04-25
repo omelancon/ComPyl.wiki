@@ -1,4 +1,4 @@
-By now, you probably have a working [Lexer](https://github.com/omelancon/ComPyl/wiki/Lexer:-A-quick-example) that can output a stream of Tokens from a string. We will now demonstrate of to link this Lexer to a Parser to obtain a compiler that recognize an LR(1) grammar.
+By now, you probably have a working [Lexer](https://github.com/omelancon/ComPyl/wiki/Lexer:-A-quick-example) that can output a stream of Tokens from a string. We will now demonstrate how to link this Lexer to a Parser to obtain a compiler that recognize an LR(1) grammar.
 
 For the sake of the example, let's use this simple Lexer with the following rules:
 
