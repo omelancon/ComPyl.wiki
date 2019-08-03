@@ -7,9 +7,7 @@ Reduction rules must be passed to the parser as a `list` of tuples of the form `
 ```python
 import compyl
 
-class Parser(compyl.Parser):
-    terminal('start')
-
+class Parser(compyl.Parser, terminal='start'):
     imp = 'IMPORT PATH', lambda _, path: path
     start = 'imports? statements', my_reducer
     statement =\
@@ -104,13 +102,12 @@ class Parser(compyl.Parser):
 
 ## Terminal token
 
-To define a grammar, at least one terminal token must also be provided with the rules. A string is accepted in a grammar only if after being fully reduced it yields a terminal token. A terminal token is provided like so
+To define a grammar, at least one terminal token must also be provided with the rules. A string is accepted in a grammar only if after being fully reduced it yields a terminal token. A terminal token is provided as keyword argument.
 
 ```python
 import compyl
 
-class Parser(compyl.Parser):
-    terminal('start')
+class Parser(compyl.Parser, terminal='start'):
     ...
 
 parser = Parser()
@@ -121,8 +118,7 @@ Although it is also possible to provide multiple terminal tokens.
 ```python
 import compyl
 
-class Parser(compyl.Parser):
-    terminal('start', 'other_start')
+class Parser(compyl.Parser, terminal=('start', 'other_start')):
     ...
 
 parser = Parser()
