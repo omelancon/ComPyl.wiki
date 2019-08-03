@@ -23,9 +23,7 @@ One of the most common `shift/reduce` arises when the priority of some operation
 ```python
 import compyl
 
-class Parser(compyl.Parser):
-    terminal('stat')
-
+class Parser(compyl.Parser, terminal='stat'):
     stat =\
         ('IF stat ELSE stat', if_else_statement_reducer),\
         ('IF stat', if_statement_reducer)
@@ -50,9 +48,7 @@ Another commonly used choice is to add a closing token to the if-else statement
 ```python
 import compyl
 
-class Parser(compyl.Parser):
-    terminal('stat')
-
+class Parser(compyl.Parser, terminal='stat'):
     stat =\
         ('IF stat ELSE stat SEMICOLON', if_else_statement_reducer),\
         ('IF stat SEMICOLON', if_statement_reducer)
@@ -69,9 +65,7 @@ Another common `shift/reduce` is caused by not defining an order of operations w
 ```python
 import compyl
 
-class Parser(compyl.Parser):
-    terminal('exp')
-
+class Parser(compyl.Parser, terminal='exp'):
     exp =\
         ('exp PLUS exp', PlusReducer),\
         ('exp TIMES exp', TimesReducer),\
@@ -107,9 +101,7 @@ shift/reduce: exp TIMES exp . TIMES  can shift or reduce to
 To fix that problem, we must provide an order of operations through our rules like so.
 
 ```python
-class Parser(compyl.Parser):
-    terminal('exp')
-
+class Parser(compyl.Parser, terminal='exp'):
     exp =\
         ('factor PLUS factor', Addition),\
         ('factor', Factor)
@@ -135,9 +127,7 @@ A reduce/reduce conflict is a more serious grammar error. It means that after se
 Let's start with a basic example where two rules obviously reduce on the same pattern to see what happens.
 
 ```python
-class Parser(compyl.Parser):
-    terminal('start')
-
+class Parser(compyl.Parser, terminal='start'):
     a = 'A B C', a_reducer
     start =\
         ('a', start_reducer),\
@@ -161,9 +151,7 @@ reduce/reduce: A B C .  can reduce to
 Suppose the following grammar is used to parse a list that either contains letters or numbers and is allowed to be empty.
 
 ```python
-class Parser(compyl.Parser):
-    terminal('list')
-
+class Parser(compyl.Parser, terminal='list'):
     list_of_letters =\
         ('', lambda: []),,\
         ('LETTER list_of_letters', lambda hd, tl: [hd] + tl)
@@ -189,9 +177,7 @@ reduce/reduce: .  can reduce to
 What this means is that when encountering an empty list, it is ambiguous whether it is an empty list of letters or an empty list of numbers. Since this should not be relevant to the parser, we solve the issue by moving the pattern for empty lists up to the `list` rule.
 
 ```python
-class Parser(compyl.Parser):
-    terminal('list')
-
+class Parser(compyl.Parser, terminal='list'):
     list =\
         ('', reduce_empty_list),\
         ('list_of_letters', reduce_list_of_letters),\
@@ -211,9 +197,7 @@ These rules build without error.
 Reduction cycles happen when the parser could, through one or more steps, reduce a token to itself and cause an infinite loop. This kind of error will only happen if there is a chain of one-to-one reduction of the form `A -> B -> C -> ... -> A`, thus it is easy to identify and fix.
 
 ```python
-class Parser(compyl.Parser):
-    terminal('A')
-
+class Parser(compyl.Parser, terminal='A'):
     C = 'A', reducerC
     B = 'C', reducerB
     A = 'B', reducerA
