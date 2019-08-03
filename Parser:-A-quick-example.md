@@ -5,9 +5,7 @@ For the sake of the example, let's use this simple Lexer with the following rule
 ```python
 import compyl
 
-class Lexer(compyl.Lexer):
-    line_rule('\n')
-
+class Lexer(compyl.Lexer, line_rule='\n'):
     IF = r'if'
     THEN = r'then'
     ELSE = r'else'
@@ -44,9 +42,7 @@ class Declaration:
         self.var = args[0]
         self.value = args[2]
 
-class Parser(compyl.Parser):
-    terminal('code')
-    
+class Parser(compyl.Parser, terminal='code'):
     code = 'stats', Code,
     stats = \
         ('stat', lambda x: [x]),\
