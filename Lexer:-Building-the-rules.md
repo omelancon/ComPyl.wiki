@@ -117,7 +117,7 @@ class Lexer(compyl.Lexer):
 ```
 
 # Terminal action
-A terminal action is a different kind of rule as it is not linked to a pattern to match. Instead a terminal action is a function called each time a token is returned, to act on the state of the lexer. It can be set using the `terminal_actions` function of `compyl.Lexer`. Arguments of `terminal_actions` must be callables or a `tuple` of the form `(terminal_action, tag)`.
+A terminal action is a different kind of rule as it is not linked to a pattern to match. Instead a terminal action is a function called each time a token is returned, to act on the state of the lexer. It can be set by passing a list as keyword argument `terminal_actions` when subclassing `compyl.Lexer`. Elements of `terminal_actions` must be callables or a `tuple` of the form `(terminal_action, tag)`.
 
 A terminal action is a function that takes a `LexerController` as argument and has no return value. Its main use is to reset the state of the lexer after every match, in particular if you want to keep a count of certain patterns inside matched strings.
 
@@ -137,13 +137,11 @@ def reset_lexer_params(t):
 def store_vowels(t):
     return {'vowels': t.params['vowels']}
 
-class VowelLexer(Lexer):
-    line_rule('\n')
-    params({'vowels': 0})
-    terminal_actions(
-        # The 'always' tag is optional as it is the default value
-        (reset_lexer_params, 'always')
-    )
+class VowelLexer(Lexer, 
+                 line_rule='\n',
+                 params={'vowels': 0},
+                 # The 'always' tag is optional as it is the default value
+                 terminal_actions=[(reset_lexer_params, 'always')]):
 
     _ = r'[aeiouy]', vowel_counter, 'trigger_on_contain'
     WORD = r'[a-z]+', store_vowels
