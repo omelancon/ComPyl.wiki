@@ -11,9 +11,7 @@ A lexer is an instance of the class defined this way.
 ```python
 import compyl
 
-class Lexer(compyl.Lexer):
-    line_rule('\n')
-
+class Lexer(compyl.Lexer, line_rule='\n'):
     FOR = r'for'
     BREAK = r'break'
     IF = r'if'
