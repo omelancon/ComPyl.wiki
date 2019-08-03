@@ -99,9 +99,7 @@ One never has enough examples, so here is a set of rules using most of the above
 ```python
 import compyl
 
-class Lexer(compyl.Lexer):
-    line_rule(r'\n+')
-    
+class Lexer(compyl.Lexer, line_rule=r'\n+'):
     FOR = r'for'
     WHILE = r'while'
     IF = r'if'
